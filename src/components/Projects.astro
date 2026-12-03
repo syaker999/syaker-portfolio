@@ -1,0 +1,167 @@
+
+---
+import { projects } from '../data/projects';
+---
+
+<section
+  id="projects"
+  class="mx-auto max-w-7xl scroll-mt-24 border-t border-cyan-core/10 px-6 py-24 lg:px-10 lg:py-32"
+>
+  <div class="mb-12">
+    <p class="font-terminal text-xs tracking-[0.25em] text-cyan-core">
+      04 // PROJECT SHOWCASE
+    </p>
+
+    <h2 class="mt-4 font-display text-4xl font-bold text-ice sm:text-5xl">
+      Selected <span class="text-cyan-core">Projects.</span>
+    </h2>
+
+    <p class="mt-4 max-w-2xl leading-relaxed text-muted">
+      Turning technical knowledge into practical solutions
+      through professional engineering, independent projects
+      and continuous experimentation.
+    </p>
+  </div>
+
+  <div class="grid gap-6 md:grid-cols-2">
+    {projects.map((project) => (
+      <article
+        class:list={[
+          'project-card group relative flex flex-col overflow-hidden rounded-xl border border-cyan-core/15 bg-surface/40 p-6 transition-colors hover:border-cyan-core/50 sm:p-8',
+          { 'md:col-span-2': project.featured },
+        ]}
+      >
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <span class="font-terminal text-xs tracking-widest text-cyan-core">
+            PROJECT // {project.id}
+          </span>
+
+          {project.featured && (
+            <span class="rounded-full border border-cyan-core/30 bg-cyan-core/5 px-3 py-1 font-terminal text-[10px] tracking-wider text-cyan-core">
+              FEATURED PROJECT
+            </span>
+          )}
+        </div>
+
+        <div class="mt-8">
+          <p class="font-terminal text-xs uppercase tracking-wider text-muted">
+            {project.category}
+          </p>
+
+          <h3
+            class:list={[
+              'mt-3 font-display font-bold text-ice transition-colors group-hover:text-cyan-core',
+              project.featured
+                ? 'text-3xl sm:text-4xl'
+                : 'text-2xl',
+            ]}
+          >
+            {project.title}
+          </h3>
+
+          <p class="mt-4 max-w-3xl text-sm leading-relaxed text-muted sm:text-base">
+            {project.description}
+          </p>
+        </div>
+
+        <div class="mt-7 border-t border-cyan-core/10 pt-6">
+          <p class="mb-4 font-terminal text-[11px] tracking-widest text-cyan-core">
+            // IMPLEMENTATION HIGHLIGHTS
+          </p>
+
+          <ul
+            class:list={[
+              'grid gap-3',
+              { 'lg:grid-cols-2': project.featured },
+            ]}
+          >
+            {project.highlights.map((highlight) => (
+              <li class="flex items-start gap-3 text-sm leading-relaxed text-muted">
+                <span
+                  class="mt-2 h-1.5 w-1.5 shrink-0 bg-cyan-core"
+                  aria-hidden="true"
+                ></span>
+                {highlight}
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="mt-auto pt-8">
+          <div class="flex flex-wrap gap-2">
+            {project.technologies.map((technology) => (
+              <span class="rounded-md border border-cyan-core/15 bg-void/60 px-3 py-1.5 font-terminal text-[11px] text-muted">
+                {technology}
+              </span>
+            ))}
+          </div>
+
+          <div class="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-cyan-core/10 pt-5">
+            <span class="flex items-center gap-2 font-terminal text-xs text-muted">
+              <span
+                class="h-1.5 w-1.5 rounded-full bg-cyan-core"
+                aria-hidden="true"
+              ></span>
+              {project.status}
+            </span>
+
+            <span class="font-terminal text-[10px] tracking-wider text-muted">
+              CASE STUDY PLANNED
+            </span>
+          </div>
+        </div>
+      </article>
+    ))}
+  </div>
+
+  <div class="mt-10 flex flex-wrap items-center justify-between gap-5 rounded-lg border border-cyan-core/10 bg-surface/20 p-6">
+    <div>
+      <p class="font-display text-lg font-bold text-ice">
+        More experiments. More possibilities.
+      </p>
+
+      <p class="mt-2 text-sm text-muted">
+        Explore my public repositories and ongoing development journey.
+      </p>
+    </div>
+
+    <a
+      href="https://github.com/syaker999"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="rounded-md border border-cyan-core/40 px-5 py-3 font-terminal text-xs text-cyan-core transition-colors hover:bg-cyan-core hover:text-void"
+    >
+      EXPLORE GITHUB &rarr;
+    </a>
+  </div>
+</section>
+
+<style>
+  .project-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(0, 229, 255, 0.65),
+      transparent
+    );
+    opacity: 0;
+    transition: opacity 300ms ease;
+  }
+
+  .project-card:hover::before {
+    opacity: 1;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .project-card,
+    .project-card::before {
+      transition: none;
+    }
+  }
+</style>
