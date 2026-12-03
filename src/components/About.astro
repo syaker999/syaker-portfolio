@@ -1,0 +1,170 @@
+---
+const pillars = [
+  {
+    number: '01',
+    title: 'Security',
+    description: 'Application security, vulnerability management, threat intelligence and security engineering.',
+    command: 'security.protect()',
+  },
+  {
+    number: '02',
+    title: 'Development',
+    description: 'Building practical applications, technical tools and solutions through software development.',
+    command: 'engineering.build()',
+  },
+  {
+    number: '03',
+    title: 'Automation',
+    description: 'Streamlining workflows through scripting, API integrations and data processing.',
+    command: 'workflow.automate()',
+  },
+];
+---
+
+<section
+  id="about"
+  class="mx-auto max-w-7xl border-t border-cyan-core/10 px-6 py-24 lg:px-10 lg:py-32"
+>
+  <div class="mb-12">
+    <p class="font-terminal text-xs tracking-[0.25em] text-cyan-core">
+      01 // ABOUT
+    </p>
+
+    <h2 class="mt-4 font-display text-4xl font-bold text-ice sm:text-5xl">
+      Behind the <span class="text-cyan-core">Interface.</span>
+    </h2>
+
+    <p class="mt-4 text-muted">
+      The engineer behind SYAKER.
+    </p>
+  </div>
+
+  <div class="grid gap-12 lg:grid-cols-[1.2fr_1fr]">
+
+    <div class="space-y-6 text-base leading-relaxed text-muted">
+
+      <p class="font-display text-2xl leading-relaxed text-ice">
+        I'm Abdul Syakir Imran, a cybersecurity engineer
+        based in Malaysia with a passion for building,
+        securing and automating technology.
+      </p>
+
+      <p>
+        With an academic background in computer networks
+        and professional experience in cybersecurity,
+        I work across application security, vulnerability
+        management, threat intelligence and infrastructure.
+      </p>
+
+      <p>
+        My experience includes enterprise security solution
+        implementation, technical troubleshooting, security
+        policy tuning and automation using Python and APIs.
+      </p>
+
+      <p>
+        Beyond my professional work, I enjoy exploring Linux,
+        homelab infrastructure, software development and
+        emerging technologies through hands-on projects.
+      </p>
+
+      <div class="border-l-2 border-cyan-core/60 py-3 pl-5">
+        <p class="font-display text-xl text-ice">
+          Build. Secure. Automate.
+        </p>
+        <p class="mt-2 text-sm">
+          A mindset of continuous learning, experimentation
+          and practical engineering.
+        </p>
+      </div>
+
+    </div>
+
+    <!-- Identity terminal -->
+    <div class="self-start overflow-hidden rounded-xl border border-cyan-core/15 bg-void/80">
+
+      <div class="flex items-center gap-2 border-b border-cyan-core/10 bg-surface/60 px-5 py-4">
+        <span class="h-2.5 w-2.5 rounded-full bg-red-400/80"></span>
+        <span class="h-2.5 w-2.5 rounded-full bg-yellow-400/80"></span>
+        <span class="h-2.5 w-2.5 rounded-full bg-green-400/80"></span>
+
+        <span class="ml-3 font-terminal text-xs text-muted">
+          syaker@portfolio:~
+        </span>
+      </div>
+
+      <div class="space-y-5 p-6 font-terminal text-xs leading-relaxed sm:text-sm">
+
+        <p class="text-cyan-core">$ whoami</p>
+
+        <div class="space-y-2 text-muted">
+          <p>
+            <span class="text-ice">Name:</span>
+            Abdul Syakir Imran
+          </p>
+          <p>
+            <span class="text-ice">Alias:</span>
+            Syaker
+          </p>
+          <p>
+            <span class="text-ice">Role:</span>
+            Cybersecurity Engineer
+          </p>
+          <p>
+            <span class="text-ice">Location:</span>
+            Malaysia
+          </p>
+          <p>
+            <span class="text-ice">Education:</span>
+            BSc (Hons.) Computer Networks
+          </p>
+        </div>
+
+        <p class="text-cyan-core">$ cat interests.txt</p>
+
+        <div class="space-y-2 text-muted">
+          <p>&gt; Cybersecurity</p>
+          <p>&gt; Network Infrastructure</p>
+          <p>&gt; Software Development</p>
+          <p>&gt; Security Automation</p>
+          <p>&gt; Linux &amp; Homelab</p>
+          <p>&gt; Emerging Technologies</p>
+        </div>
+
+        <div class="flex items-center gap-2 text-cyan-core">
+          <span>$</span>
+          <span class="inline-block h-4 w-2 animate-pulse bg-cyan-core"></span>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Engineering pillars -->
+  <div class="mt-16 grid gap-5 md:grid-cols-3">
+
+    {pillars.map((pillar) => (
+      <article class="group rounded-xl border border-cyan-core/10 bg-surface/40 p-7 transition-colors hover:border-cyan-core/40">
+
+        <p class="font-terminal text-xs tracking-widest text-cyan-core">
+          CORE // {pillar.number}
+        </p>
+
+        <h3 class="mt-5 font-display text-2xl font-bold text-ice">
+          {pillar.title}
+        </h3>
+
+        <p class="mt-4 text-sm leading-relaxed text-muted">
+          {pillar.description}
+        </p>
+
+        <p class="mt-7 border-t border-cyan-core/10 pt-4 font-terminal text-xs text-cyan-core">
+          {pillar.command}
+        </p>
+
+      </article>
+    ))}
+
+  </div>
+</section>

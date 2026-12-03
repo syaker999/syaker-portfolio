@@ -1,0 +1,94 @@
+---
+import { experience } from '../data/experience';
+---
+
+<section
+  id="experience"
+  class="mx-auto max-w-7xl border-t border-cyan-core/10 px-6 py-24 lg:px-10 lg:py-32"
+>
+  <div class="mb-14">
+
+    <p class="font-terminal text-xs tracking-[0.25em] text-cyan-core">
+      02 // EXPERIENCE
+    </p>
+
+    <h2 class="mt-4 font-display text-4xl font-bold text-ice sm:text-5xl">
+      Professional <span class="text-cyan-core">Journey.</span>
+    </h2>
+
+    <p class="mt-4 max-w-2xl text-muted">
+      Building practical engineering experience through
+      enterprise cybersecurity, technical support and
+      continuous learning.
+    </p>
+
+  </div>
+
+  <div class="relative ml-2 space-y-8 border-l border-cyan-core/20 pl-7 sm:ml-4 sm:pl-10">
+
+    {experience.map((job) => (
+      <article class="relative rounded-xl border border-cyan-core/10 bg-surface/40 p-6 transition-colors hover:border-cyan-core/30 sm:p-8">
+
+        <span class:list={[
+          'absolute top-9 -left-[35px] h-3.5 w-3.5 rounded-full border-2 border-cyan-core sm:-left-[48px]',
+          job.current
+            ? 'bg-cyan-core shadow-[0_0_15px_rgba(0,229,255,0.5)]'
+            : 'bg-void'
+        ]}></span>
+
+        <div class="flex flex-wrap items-center justify-between gap-3">
+
+          <p class="font-terminal text-xs text-cyan-core">
+            {job.period}
+          </p>
+
+          {job.current && (
+            <span class="rounded-full border border-cyan-core/20 bg-cyan-core/5 px-3 py-1 font-terminal text-[10px] tracking-wider text-cyan-core">
+              CURRENT ROLE
+            </span>
+          )}
+
+        </div>
+
+        <h3 class="mt-5 font-display text-2xl font-bold text-ice sm:text-3xl">
+          {job.role}
+        </h3>
+
+        <p class="mt-2 text-cyan-core">
+          {job.company}
+        </p>
+
+        <p class="mt-2 text-xs text-muted">
+          {job.type}
+        </p>
+
+        <p class="mt-6 leading-relaxed text-muted">
+          {job.description}
+        </p>
+
+        {job.highlights.length > 0 && (
+          <ul class="mt-6 space-y-3">
+            {job.highlights.map((highlight) => (
+              <li class="flex items-start gap-3 text-sm leading-relaxed text-muted">
+                <span class="mt-2 h-1.5 w-1.5 shrink-0 bg-cyan-core"></span>
+                <span>{highlight}</span>
+              </li>
+            ))}
+          </ul>
+        )}
+
+        <div class="mt-7 flex flex-wrap gap-2 border-t border-cyan-core/10 pt-6">
+
+          {job.technologies.map((technology) => (
+            <span class="rounded-md border border-cyan-core/15 bg-void/60 px-3 py-1.5 font-terminal text-[11px] text-muted">
+              {technology}
+            </span>
+          ))}
+
+        </div>
+
+      </article>
+    ))}
+
+  </div>
+</section>
