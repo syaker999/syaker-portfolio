@@ -1,0 +1,200 @@
+
+---
+const channels = [
+  {
+    id: '01',
+    label: 'DIRECT COMMUNICATION',
+    value: 'hello@syaker.com',
+    href: 'mailto:hello@syaker.com',
+    external: false,
+  },
+  {
+    id: '02',
+    label: 'PROFESSIONAL NETWORK',
+    value: 'linkedin.com/in/syaker',
+    href: 'https://www.linkedin.com/in/syaker/',
+    external: true,
+  },
+  {
+    id: '03',
+    label: 'DEVELOPMENT PROFILE',
+    value: 'github.com/syaker999',
+    href: 'https://github.com/syaker999',
+    external: true,
+  },
+];
+---
+
+<section
+  id="contact"
+  class="mx-auto max-w-7xl scroll-mt-24 border-t border-cyan-core/10 px-6 py-24 lg:px-10 lg:py-32"
+>
+  <div class="mb-12">
+    <p class="font-terminal text-xs tracking-[0.25em] text-cyan-core">
+      06 // ESTABLISH CONNECTION
+    </p>
+
+    <h2 class="mt-4 font-display text-4xl font-bold text-ice sm:text-5xl">
+      Let's <span class="text-cyan-core">Connect.</span>
+    </h2>
+
+    <p class="mt-4 max-w-2xl leading-relaxed text-muted">
+      Meaningful opportunities. Technical collaborations.
+      Shared ideas.
+    </p>
+  </div>
+
+  <div class="grid items-start gap-10 lg:grid-cols-2 lg:gap-16">
+
+    <!-- Connection introduction -->
+    <div>
+      <div class="mb-6 inline-flex items-center gap-3 rounded-full border border-cyan-core/20 bg-cyan-core/5 px-4 py-2">
+        <span class="h-2 w-2 animate-pulse rounded-full bg-cyan-core motion-reduce:animate-none"></span>
+
+        <span class="font-terminal text-[10px] tracking-wider text-cyan-core">
+          OPEN TO CONNECTIONS
+        </span>
+      </div>
+
+      <h3 class="font-display text-2xl font-bold leading-relaxed text-ice sm:text-3xl">
+        Building meaningful connections through technology.
+      </h3>
+
+      <p class="mt-6 leading-relaxed text-muted">
+        I'm always interested in connecting with people
+        who share a passion for cybersecurity, engineering,
+        infrastructure and software development.
+      </p>
+
+      <p class="mt-4 leading-relaxed text-muted">
+        Whether it's a professional opportunity, an
+        interesting technical project or simply an exchange
+        of ideas, feel free to reach out.
+      </p>
+
+      <div class="mt-8 border-l border-cyan-core/40 pl-5">
+        <p class="font-display text-lg text-ice">
+          Build. Secure. Automate.
+        </p>
+
+        <p class="mt-2 text-sm text-muted">
+          Always learning. Always building.
+        </p>
+      </div>
+
+      <div class="mt-8 flex flex-wrap gap-3">
+        {[
+          'Professional Opportunities',
+          'Technical Collaboration',
+          'Networking',
+          'Knowledge Sharing',
+        ].map((item) => (
+          <span class="rounded-md border border-cyan-core/15 bg-surface/40 px-3 py-2 font-terminal text-[11px] text-muted">
+            {item}
+          </span>
+        ))}
+      </div>
+    </div>
+
+    <!-- Communication interface -->
+    <div class="overflow-hidden rounded-xl border border-cyan-core/20 bg-surface/40">
+
+      <div class="flex items-center gap-3 border-b border-cyan-core/15 bg-cyan-core/5 px-6 py-4">
+        <span class="h-2 w-2 rounded-full bg-cyan-core shadow-[0_0_10px_rgba(0,229,255,0.5)]"></span>
+
+        <span class="font-terminal text-[10px] tracking-wider text-cyan-core sm:text-xs">
+          COMMUNICATION CHANNELS ONLINE
+        </span>
+      </div>
+
+      <div class="p-5 sm:p-7">
+
+        {channels.map((channel) => (
+          <a
+            href={channel.href}
+            target={channel.external ? '_blank' : undefined}
+            rel={channel.external ? 'noopener noreferrer' : undefined}
+            class="group mb-4 flex items-center gap-4 rounded-lg border border-cyan-core/10 bg-void/40 p-4 transition-colors hover:border-cyan-core/40 hover:bg-cyan-core/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-core"
+          >
+            <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-md border border-cyan-core/20 font-terminal text-sm text-cyan-core">
+              {channel.id}
+            </div>
+
+            <div class="min-w-0 flex-1">
+              <p class="font-terminal text-[10px] tracking-wider text-muted">
+                {channel.label}
+              </p>
+
+              <p class="mt-2 break-words text-sm text-ice transition-colors group-hover:text-cyan-core sm:text-base">
+                {channel.value}
+              </p>
+            </div>
+
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="shrink-0 text-muted transition-colors group-hover:text-cyan-core"
+              aria-hidden="true"
+            >
+              <path d="M7 17 17 7" />
+              <path d="M7 7h10v10" />
+            </svg>
+          </a>
+        ))}
+
+        <!-- Location -->
+        <div class="flex items-center gap-4 rounded-lg border border-cyan-core/10 bg-void/40 p-4">
+          <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-md border border-cyan-core/20 font-terminal text-sm text-cyan-core">
+            04
+          </div>
+
+          <div>
+            <p class="font-terminal text-[10px] tracking-wider text-muted">
+              BASE LOCATION
+            </p>
+
+            <p class="mt-2 text-sm text-ice sm:text-base">
+              Malaysia
+            </p>
+          </div>
+        </div>
+
+        <!-- Primary contact button -->
+        <a
+          href="mailto:hello@syaker.com"
+          class="mt-6 flex items-center justify-center gap-3 rounded-md bg-cyan-core px-6 py-4 font-terminal text-xs font-bold tracking-wider text-void transition-colors hover:bg-ice focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-core"
+        >
+          INITIATE CONNECTION
+
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M5 12h14" />
+            <path d="m12 5 7 7-7 7" />
+          </svg>
+        </a>
+
+        <p class="mt-4 text-center font-terminal text-[10px] tracking-wider text-muted">
+          DIRECT EMAIL CONNECTION
+        </p>
+
+      </div>
+    </div>
+  </div>
+</section>
