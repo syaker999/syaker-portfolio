@@ -1,0 +1,80 @@
+
+@import "tailwindcss";
+
+/* ========================================
+   SYAKER — GLOBAL DESIGN SYSTEM
+   Build. Secure. Automate.
+   ======================================== */
+
+@theme {
+  --color-cyan-core: #00e5ff;
+  --color-cyan-light: #67e8f9;
+  --color-void: #05080f;
+  --color-surface: #0d1b2a;
+  --color-panel: #101c2b;
+  --color-ice: #e6f1ff;
+  --color-muted: #94a3b8;
+
+  --font-display: "Space Grotesk", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --font-terminal: "JetBrains Mono", monospace;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 100px;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--color-void);
+  color: var(--color-ice);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--color-cyan-core);
+  color: var(--color-void);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-void);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #164e63;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-cyan-core);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-cyan-core);
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
