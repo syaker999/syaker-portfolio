@@ -1,0 +1,253 @@
+---
+import { skillGroups } from '../data/skills';
+
+const filters = [
+  { value: 'all', label: 'All Technologies' },
+  { value: 'professional', label: 'Professional' },
+  { value: 'project', label: 'Projects' },
+  { value: 'lab', label: 'Lab & Learning' },
+];
+
+const levelLabels = {
+  professional: 'Professional experience',
+  project: 'Project experience',
+  lab: 'Lab, training or learning experience',
+};
+---
+
+<section
+  id="skills"
+  class="mx-auto max-w-7xl scroll-mt-24 border-t border-cyan-core/10 px-6 py-24 lg:px-10 lg:py-32"
+>
+  <div class="mb-12">
+    <p class="font-terminal text-xs tracking-[0.25em] text-cyan-core">
+      03 // TECHNICAL ARSENAL
+    </p>
+
+    <h2 class="mt-4 font-display text-4xl font-bold text-ice sm:text-5xl">
+      Engineering <span class="text-cyan-core">Capabilities.</span>
+    </h2>
+
+    <p class="mt-4 max-w-2xl leading-relaxed text-muted">
+      The technologies, tools and disciplines behind my
+      professional work, independent projects and
+      continuous learning.
+    </p>
+  </div>
+
+  <!-- Filter controls -->
+  <div
+    class="mb-8 flex flex-wrap gap-3"
+    role="group"
+    aria-label="Filter technologies by experience"
+  >
+    {filters.map((filter) => (
+      <button
+        type="button"
+        data-skill-filter={filter.value}
+        aria-pressed={filter.value === 'all' ? 'true' : 'false'}
+        class="skill-filter rounded-md border px-4 py-2.5 font-terminal text-xs transition-colors"
+      >
+        {filter.label}
+      </button>
+    ))}
+  </div>
+
+  <!-- Experience legend -->
+  <div class="mb-8 flex flex-wrap gap-x-6 gap-y-3 font-terminal text-xs text-muted">
+    <span class="flex items-center gap-2">
+      <span class="skill-dot professional"></span>
+      Professional
+    </span>
+
+    <span class="flex items-center gap-2">
+      <span class="skill-dot project"></span>
+      Project
+    </span>
+
+    <span class="flex items-center gap-2">
+      <span class="skill-dot lab"></span>
+      Lab &amp; Learning
+    </span>
+  </div>
+
+  <!-- Skill modules -->
+  <div class="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+
+    {skillGroups.map((group) => (
+      <article
+        data-skill-group
+        class="skill-module rounded-xl border border-cyan-core/10 bg-surface/40 p-6 transition-colors hover:border-cyan-core/40"
+      >
+
+        <div class="flex items-center justify-between">
+          <span class="font-terminal text-xs tracking-widest text-cyan-core">
+            MODULE // {group.id}
+          </span>
+
+          <span class="font-terminal text-xs text-muted">
+            [ <span data-module-count>{group.skills.length}</span> ]
+          </span>
+        </div>
+
+        <h3 class="mt-6 font-display text-xl font-bold text-ice">
+          {group.title}
+        </h3>
+
+        <p class="mt-3 min-h-12 text-sm leading-relaxed text-muted">
+          {group.description}
+        </p>
+
+        <div class="mt-5 flex flex-wrap gap-2 border-t border-cyan-core/10 pt-5">
+
+          {group.skills.map((skill) => (
+            <span
+              data-skill-level={skill.level}
+              title={levelLabels[skill.level]}
+              class="skill-tag inline-flex items-center gap-2 rounded-md border border-cyan-core/15 bg-void/60 px-3 py-2 font-terminal text-[11px] text-muted"
+            >
+              <span
+                class:list={['skill-dot', skill.level]}
+                aria-hidden="true"
+              ></span>
+
+              {skill.name}
+
+              <span class="sr-only">
+                \u2014 {levelLabels[skill.level]}
+              </span>
+            </span>
+          ))}
+
+        </div>
+
+      </article>
+    ))}
+
+  </div>
+
+  <p
+    id="skill-status"
+    aria-live="polite"
+    class="mt-6 font-terminal text-xs text-muted"
+  >
+    Displaying all technology modules.
+  </p>
+
+  <div class="mt-8 border-l-2 border-cyan-core/30 pl-4">
+    <p class="text-xs leading-relaxed text-muted">
+      Experience classifications indicate the context in which
+      each technology has been used, rather than a numerical
+      proficiency rating.
+    </p>
+  </div>
+
+</section>
+
+<style>
+  .skill-filter {
+    color: var(--color-muted);
+    border-color: rgba(0, 229, 255, 0.15);
+    background: rgba(5, 8, 15, 0.6);
+    cursor: pointer;
+  }
+
+  .skill-filter:hover {
+    color: var(--color-cyan-core);
+    border-color: rgba(0, 229, 255, 0.5);
+  }
+
+  .skill-filter[aria-pressed='true'] {
+    color: #05080f;
+    background: #00e5ff;
+    border-color: #00e5ff;
+  }
+
+  .skill-dot {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    flex-shrink: 0;
+    border-radius: 50%;
+  }
+
+  .professional {
+    background: #00e5ff;
+    box-shadow: 0 0 6px rgba(0, 229, 255, 0.35);
+  }
+
+  .project {
+    background: #a78bfa;
+  }
+
+  .lab {
+    background: #94a3b8;
+  }
+
+  .skill-module[hidden],
+  .skill-tag[hidden] {
+    display: none !important;
+  }
+</style>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>(
+    '[data-skill-filter]'
+  );
+
+  const groups = document.querySelectorAll<HTMLElement>(
+    '[data-skill-group]'
+  );
+
+  const status = document.getElementById('skill-status');
+
+  buttons.forEach((button) => {
+    button.addEventListener('click', () => {
+      const selected = button.dataset.skillFilter;
+      let totalSkills = 0;
+      let totalGroups = 0;
+
+      buttons.forEach((item) => {
+        item.setAttribute(
+          'aria-pressed',
+          String(item === button)
+        );
+      });
+
+      groups.forEach((group) => {
+        const skills = group.querySelectorAll<HTMLElement>(
+          '[data-skill-level]'
+        );
+
+        let visibleSkills = 0;
+
+        skills.forEach((skill) => {
+          const visible =
+            selected === 'all' ||
+            skill.dataset.skillLevel === selected;
+
+          skill.hidden = !visible;
+
+          if (visible) visibleSkills++;
+        });
+
+        group.hidden = visibleSkills === 0;
+
+        const count = group.querySelector('[data-module-count]');
+
+        if (count) {
+          count.textContent = String(visibleSkills);
+        }
+
+        totalSkills += visibleSkills;
+
+        if (visibleSkills > 0) totalGroups++;
+      });
+
+      if (status) {
+        status.textContent =
+          `Displaying ${totalSkills} technologies across ${totalGroups} modules.`;
+      }
+    });
+  });
+</script>
