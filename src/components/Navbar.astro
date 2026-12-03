@@ -1,0 +1,158 @@
+---
+import { Menu, X } from '@lucide/astro';
+import BrandIcon from './BrandIcon.astro';
+
+const links = [
+  { label: 'Home', href: '#home' },
+  { label: 'About', href: '#about' },
+  { label: 'Experience', href: '#experience' },
+  { label: 'Projects', href: '#projects' },
+];
+---
+
+<header class="sticky top-0 z-50 border-b border-cyan-core/10 bg-void/90 backdrop-blur-xl">
+
+  <nav
+    aria-label="Main navigation"
+    class="mx-auto flex h-20 max-w-7xl items-center justify-between px-6 lg:px-10"
+  >
+
+    <!-- Brand -->
+    <a href="#home" class="flex items-center gap-3">
+      <img
+        src="/images/logo.png"
+        alt=""
+        width="40"
+        height="40"
+        class="h-10 w-10 rounded-lg object-contain"
+      />
+
+      <span class="font-display text-xl font-bold tracking-[0.18em] text-ice">
+        SYAKER<span class="text-cyan-core">.</span>
+      </span>
+    </a>
+
+    <!-- Desktop navigation -->
+    <div class="hidden items-center gap-8 lg:flex">
+      {links.map((link) => (
+        <a
+          href={link.href}
+          class="text-sm text-muted transition-colors hover:text-cyan-core"
+        >
+          {link.label}
+        </a>
+      ))}
+    </div>
+
+    <!-- Desktop actions -->
+    <div class="hidden items-center gap-5 lg:flex">
+
+      <a
+        href="https://github.com/syaker999"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="GitHub"
+        class="text-muted transition-colors hover:text-cyan-core"
+      >
+        <BrandIcon name="github" size={19} />
+      </a>
+
+      <a
+        href="https://www.linkedin.com/in/syaker/"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="LinkedIn"
+        class="text-muted transition-colors hover:text-cyan-core"
+      >
+        <BrandIcon name="linkedin" size={19} />
+      </a>
+
+      <a
+        href="mailto:hello@syaker.com"
+        class="rounded-md border border-cyan-core/50 px-5 py-2.5 font-terminal text-xs text-cyan-core transition-colors hover:bg-cyan-core hover:text-void"
+      >
+        LET'S CONNECT
+      </a>
+
+    </div>
+
+    <!-- Mobile menu button -->
+    <button
+      id="menu-toggle"
+      type="button"
+      aria-label="Toggle navigation"
+      aria-expanded="false"
+      aria-controls="mobile-menu"
+      class="rounded-md p-2 text-cyan-core lg:hidden"
+    >
+      <span id="menu-open">
+        <Menu size={26} />
+      </span>
+
+      <span id="menu-close" class="hidden">
+        <X size={26} />
+      </span>
+    </button>
+
+  </nav>
+
+  <!-- Mobile navigation -->
+  <div
+    id="mobile-menu"
+    class="hidden border-t border-cyan-core/10 bg-void px-6 py-6 lg:hidden"
+  >
+
+    <div class="flex flex-col gap-5">
+      {links.map((link) => (
+        <a
+          href={link.href}
+          class="mobile-link text-sm text-muted hover:text-cyan-core"
+        >
+          {link.label}
+        </a>
+      ))}
+
+      <a
+        href="mailto:hello@syaker.com"
+        class="rounded-md border border-cyan-core/40 px-5 py-3 text-center font-terminal text-xs text-cyan-core"
+      >
+        LET'S CONNECT
+      </a>
+    </div>
+
+  </div>
+
+</header>
+
+<script>
+  const toggle = document.getElementById('menu-toggle');
+  const menu = document.getElementById('mobile-menu');
+  const openIcon = document.getElementById('menu-open');
+  const closeIcon = document.getElementById('menu-close');
+
+  function setMenu(open: boolean) {
+    menu?.classList.toggle('hidden', !open);
+    openIcon?.classList.toggle('hidden', open);
+    closeIcon?.classList.toggle('hidden', !open);
+    toggle?.setAttribute('aria-expanded', String(open));
+  }
+
+  toggle?.addEventListener('click', () => {
+    const open = toggle.getAttribute('aria-expanded') === 'true';
+    setMenu(!open);
+  });
+
+  document.querySelectorAll('.mobile-link').forEach((link) => {
+    link.addEventListener('click', () => setMenu(false));
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (
+      event.key === 'Escape' &&
+      toggle?.getAttribute('aria-expanded') === 'true'
+    ) {
+      setMenu(false);
+      toggle.focus();
+    }
+  });
+</script>

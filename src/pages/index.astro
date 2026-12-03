@@ -1,42 +1,69 @@
-
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Navbar from '../components/Navbar.astro';
+import Hero from '../components/Hero.astro';
 ---
 
 <BaseLayout>
 
-  <main class="flex min-h-screen flex-col items-center justify-center px-6 text-center">
+  <Navbar />
 
-    <div class="mb-8 flex items-center gap-3 font-terminal text-xs tracking-[0.3em] text-cyan-core">
-      <span class="h-2 w-2 animate-pulse rounded-full bg-cyan-core"></span>
-      SYSTEM ONLINE
-    </div>
+  <main>
 
-    <img
-      src="/images/logo.png"
-      alt="Syaker brand logo"
-      width="200"
-      height="200"
-      class="mb-8 h-40 w-40 rounded-2xl object-contain sm:h-48 sm:w-48"
-    />
+    <Hero />
 
-    <h1 class="font-display text-5xl font-bold tracking-[0.15em] text-ice sm:text-7xl md:text-8xl">
-      SYAKER
-    </h1>
+    <!-- Temporary section placeholders -->
 
-    <p class="mt-5 font-terminal text-xs tracking-[0.2em] text-cyan-core sm:text-sm">
-      ENGINEER / DEVELOPER / BUILDER
-    </p>
+    <section
+      id="about"
+      class="mx-auto min-h-[40vh] max-w-7xl border-t border-cyan-core/10 px-6 py-24 lg:px-10"
+    >
+      <p class="font-terminal text-xs tracking-widest text-cyan-core">
+        01 // ABOUT
+      </p>
 
-    <p class="mt-6 font-body text-xl font-light text-muted sm:text-2xl">
-      Build. Secure. Automate.
-    </p>
+      <h2 class="mt-4 font-display text-4xl font-bold text-ice">
+        About Me
+      </h2>
 
-    <div class="mt-10 h-px w-48 bg-linear-to-r from-transparent via-cyan-core to-transparent"></div>
+      <p class="mt-5 text-muted">
+        Section under development.
+      </p>
+    </section>
 
-    <p class="mt-8 font-terminal text-xs tracking-widest text-muted">
-      INTERFACE INITIALIZED
-    </p>
+    <section
+      id="experience"
+      class="mx-auto min-h-[40vh] max-w-7xl border-t border-cyan-core/10 px-6 py-24 lg:px-10"
+    >
+      <p class="font-terminal text-xs tracking-widest text-cyan-core">
+        02 // EXPERIENCE
+      </p>
+
+      <h2 class="mt-4 font-display text-4xl font-bold text-ice">
+        Professional Experience
+      </h2>
+
+      <p class="mt-5 text-muted">
+        Section under development.
+      </p>
+    </section>
+
+    <section
+      id="projects"
+      class="mx-auto min-h-[40vh] max-w-7xl border-t border-cyan-core/10 px-6 py-24 lg:px-10"
+    >
+      <p class="font-terminal text-xs tracking-widest text-cyan-core">
+        03 // PROJECTS
+      </p>
+
+      <h2 class="mt-4 font-display text-4xl font-bold text-ice">
+        Engineering Projects
+      </h2>
+
+      <p class="mt-5 text-muted">
+        Section under development.
+      </p>
+    </section>
 
   </main>
 
