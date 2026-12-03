@@ -1,0 +1,42 @@
+
+---
+import '../styles/global.css';
+import Background from '../components/Background.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'SYAKER | Build. Secure. Automate.',
+  description = 'Cybersecurity Engineer, Developer and Builder. Exploring security, infrastructure and automation.',
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#05080F" />
+
+    <link rel="icon" type="image/png" href="/images/logo.png" />
+
+    <title>{title}</title>
+  </head>
+
+  <body class="relative min-h-screen overflow-x-hidden bg-void text-ice">
+
+    <Background />
+
+    <div class="relative z-10 min-h-screen">
+      <slot />
+    </div>
+
+  </body>
+</html>

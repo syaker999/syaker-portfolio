@@ -1,53 +1,43 @@
 
 ---
-import '../styles/global.css';
+import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#05080F" />
-    <meta
-      name="description"
-      content="Syaker — Cybersecurity Engineer, Developer and Builder."
+<BaseLayout>
+
+  <main class="flex min-h-screen flex-col items-center justify-center px-6 text-center">
+
+    <div class="mb-8 flex items-center gap-3 font-terminal text-xs tracking-[0.3em] text-cyan-core">
+      <span class="h-2 w-2 animate-pulse rounded-full bg-cyan-core"></span>
+      SYSTEM ONLINE
+    </div>
+
+    <img
+      src="/images/logo.png"
+      alt="Syaker brand logo"
+      width="200"
+      height="200"
+      class="mb-8 h-40 w-40 rounded-2xl object-contain sm:h-48 sm:w-48"
     />
-    <title>SYAKER | Build. Secure. Automate.</title>
-  </head>
 
-  <body class="min-h-screen bg-[#05080F] text-[#E6F1FF]">
+    <h1 class="font-display text-5xl font-bold tracking-[0.15em] text-ice sm:text-7xl md:text-8xl">
+      SYAKER
+    </h1>
 
-    <main class="flex min-h-screen flex-col items-center justify-center px-6 text-center">
+    <p class="mt-5 font-terminal text-xs tracking-[0.2em] text-cyan-core sm:text-sm">
+      ENGINEER / DEVELOPER / BUILDER
+    </p>
 
-      <div class="mb-8 flex items-center gap-2 font-mono text-xs tracking-[0.3em] text-[#00E5FF]">
-        <span class="h-2 w-2 animate-pulse rounded-full bg-[#00E5FF]"></span>
-        SYSTEM ONLINE
-      </div>
+    <p class="mt-6 font-body text-xl font-light text-muted sm:text-2xl">
+      Build. Secure. Automate.
+    </p>
 
-      <h1 class="text-5xl font-bold tracking-[0.2em] text-[#00E5FF] sm:text-7xl md:text-8xl">
-        SYAKER
-      </h1>
+    <div class="mt-10 h-px w-48 bg-linear-to-r from-transparent via-cyan-core to-transparent"></div>
 
-      <p class="mt-6 font-mono text-xs tracking-[0.2em] text-slate-400 sm:text-sm">
-        ENGINEER / DEVELOPER / BUILDER
-      </p>
+    <p class="mt-8 font-terminal text-xs tracking-widest text-muted">
+      INTERFACE INITIALIZED
+    </p>
 
-      <p class="mt-8 text-xl font-light sm:text-2xl">
-        Build. Secure. Automate.
-      </p>
+  </main>
 
-      <div class="mt-10 h-px w-48 bg-gradient-to-r from-transparent via-[#00E5FF] to-transparent"></div>
-
-      <p class="mt-8 font-mono text-xs tracking-widest text-slate-500">
-        PORTFOLIO INITIALIZING...
-      </p>
-
-      <div class="mt-6 h-1 w-48 overflow-hidden rounded-full bg-[#0D1B2A]">
-        <div class="h-full w-1/4 animate-pulse bg-[#00E5FF]"></div>
-      </div>
-
-    </main>
-
-  </body>
-</html>
+</BaseLayout>

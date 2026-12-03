@@ -1,4 +1,6 @@
-
+@import "@fontsource-variable/space-grotesk";
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/jetbrains-mono";
 @import "tailwindcss";
 
 /* ========================================
@@ -15,9 +17,9 @@
   --color-ice: #e6f1ff;
   --color-muted: #94a3b8;
 
-  --font-display: "Space Grotesk", sans-serif;
-  --font-body: "Inter", sans-serif;
-  --font-terminal: "JetBrains Mono", monospace;
+  --font-display: "Space Grotesk Variable", sans-serif;
+  --font-body: "Inter Variable", sans-serif;
+  --font-terminal: "JetBrains Mono Variable", monospace;
 }
 
 :root {
