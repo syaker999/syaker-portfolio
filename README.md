@@ -1,43 +1,381 @@
-# Astro Starter Kit: Minimal
+# SYAKER — Professional Portfolio
 
-```sh
-npm create astro@latest -- --template minimal
+<p align="center">
+  <img src="./public/images/og-image.jpg" alt="SYAKER — Cybersecurity Engineer, Developer and Builder" width="100%" />
+</p>
+
+<p align="center">
+  <strong>ENGINEER / DEVELOPER / BUILDER</strong>
+  <br />
+  Build. Secure. Automate.
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Astro-05080F?style=for-the-badge&logo=astro&logoColor=00E5FF" alt="Astro" />
+  <img src="https://img.shields.io/badge/Tailwind_CSS-05080F?style=for-the-badge&logo=tailwindcss&logoColor=00E5FF" alt="Tailwind CSS" />
+  <img src="https://img.shields.io/badge/TypeScript-05080F?style=for-the-badge&logo=typescript&logoColor=00E5FF" alt="TypeScript" />
+  <img src="https://img.shields.io/badge/Cloudflare_Pages-05080F?style=for-the-badge&logo=cloudflare&logoColor=00E5FF" alt="Cloudflare Pages" />
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Status-Pre--Launch-00E5FF?style=flat-square" alt="Project status" />
+  <img src="https://img.shields.io/badge/Architecture-Static-00E5FF?style=flat-square" alt="Static architecture" />
+  <img src="https://img.shields.io/badge/Security-CSP_Enabled-00E5FF?style=flat-square" alt="Content Security Policy" />
+</p>
+
+---
+
+## Overview
+
+SYAKER is my personal professional portfolio, designed to showcase my experience, technical capabilities, selected projects and professional credentials across cybersecurity, infrastructure, automation and software development.
+
+The website combines a TRON-inspired visual identity with a lightweight static architecture, responsive interfaces and security-conscious engineering practices.
+
+Rather than relying on a pre-built portfolio template, the interface is implemented using modular Astro components and a custom design system.
+
+**Target domain:** https://syaker.com
+
+**Deployment target:** Cloudflare Pages
+
+## Design Philosophy
+
+- **Build** — Create practical and reliable technology solutions.
+- **Secure** — Incorporate security considerations throughout development.
+- **Automate** — Reduce repetitive processes through engineering and automation.
+
+The visual identity combines dark surfaces, cyan accents, orbital animations, terminal-inspired typography and responsive layouts.
+
+## Features
+
+- Custom TRON-inspired design system
+- Responsive desktop and mobile interfaces
+- Professional biography and experience timeline
+- Interactive technical skills filtering
+- Selected technical projects showcase
+- Professional certifications and education
+- Contact interface and social links
+- Optimized WebP brand assets
+- Self-hosted variable fonts
+- Search engine optimization
+- Open Graph and social sharing metadata
+- JSON-LD structured data
+- Automatically generated XML sitemap
+- Custom branded HTTP 404 page
+- Automated production security header generation
+- Local security-enabled production preview
+
+## Technology Stack
+
+| Technology | Purpose |
+| --- | --- |
+| Astro | Static website generation |
+| Tailwind CSS | Styling and responsive design |
+| TypeScript | Structured configuration and application data |
+| JavaScript | Lightweight client-side interactions |
+| Lucide | Interface icons |
+| Fontsource | Self-hosted variable fonts |
+| Node.js | Build environment and automation |
+| Python | Local secure production preview |
+| ImageMagick | Brand asset and social image generation |
+| Git | Version control |
+| GitHub | Source code repository |
+| Cloudflare Pages | Planned production hosting |
+
+## Architecture
+
+The project uses static site generation to minimize runtime complexity and avoid unnecessary server-side dependencies.
+
+```mermaid
+flowchart TD
+    A[Astro Components] --> D[Astro Static Build]
+    B[TypeScript Data] --> D
+    C[Brand Assets and Styles] --> D
+    D --> E[Static HTML CSS and Assets]
+    E --> F[Security Header Generator]
+    F --> G[Production Distribution]
+    G --> H[Local Secure Preview]
+    G --> I[Cloudflare Pages - Planned]
+    I --> J[syaker.com]
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+Only lightweight client-side JavaScript is used for interactive functionality such as mobile navigation and technology filtering.
 
-## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
+## Project Structure
 
 ```text
-/
+syaker-portfolio/
+├── assets/
+│   └── brand/
+│       └── logo-master.png
 ├── public/
+│   ├── images/
+│   │   ├── logo-brand.webp
+│   │   ├── logo-hero.webp
+│   │   └── og-image.jpg
+│   ├── apple-touch-icon.png
+│   ├── favicon.ico
+│   ├── favicon.png
+│   └── robots.txt
+├── scripts/
+│   ├── generate-og-image.sh
+│   ├── generate-security-headers.mjs
+│   └── preview-secure.py
 ├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
+│   ├── components/
+│   ├── data/
+│   │   ├── credentials.ts
+│   │   ├── experience.ts
+│   │   ├── projects.ts
+│   │   ├── site.ts
+│   │   └── skills.ts
+│   ├── layouts/
+│   │   └── BaseLayout.astro
+│   ├── pages/
+│   │   ├── index.astro
+│   │   └── 404.astro
+│   └── styles/
+│       └── global.css
+├── astro.config.mjs
+├── package.json
+├── package-lock.json
+└── tsconfig.json
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+## Security Engineering
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+Security controls are incorporated into the production build process.
 
-Any static assets, like images, can be placed in the `public/` directory.
+### Content Security Policy
 
-## 🧞 Commands
+The build pipeline automatically inspects generated HTML and calculates SHA-256 hashes for executable inline scripts.
 
-All commands are run from the root of the project, from a terminal:
+This allows authorized inline scripts to execute without enabling `unsafe-inline` for scripts.
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+### Security Controls
 
-## 👀 Want to learn more?
+| Control | Implementation |
+| --- | --- |
+| Content Security Policy | Restricts permitted resource origins |
+| Inline script authorization | Build-generated SHA-256 hashes |
+| Inline event handlers | Blocked |
+| Clickjacking protection | Frame restrictions and X-Frame-Options |
+| MIME sniffing protection | X-Content-Type-Options |
+| Referrer policy | strict-origin-when-cross-origin |
+| Permissions policy | Restricts unnecessary browser capabilities |
+| Object embedding | Disabled |
+| Dependency auditing | npm audit |
+| Secret management | Hardened Git ignore rules |
 
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+Inline styles remain permitted for existing component styling requirements.
+
+Production security headers are generated automatically into `dist/_headers`, which is intended for Cloudflare Pages.
+
+Security controls have been tested locally. Production enforcement will be verified after deployment.
+
+## Performance
+
+### Local Lighthouse Baseline
+
+| Category | Desktop | Mobile |
+| --- | ---: | ---: |
+| Performance | 100 | 93 |
+| Accessibility | 100 | 100 |
+| Best Practices | 100 | 100 |
+| SEO | 100 | 100 |
+
+### Build Metrics
+
+| Metric | Result |
+| --- | --- |
+| Production directory disk usage | 536 KiB |
+| Production build time | 1.16 seconds |
+| Generated HTML pages | 2 |
+| Known npm audit vulnerabilities | 0 |
+
+Performance optimizations include:
+
+- Static HTML generation
+- Optimized WebP images
+- Self-hosted Latin-subset variable fonts
+- Minimal client-side JavaScript
+- Reduced-motion support
+- Modular component architecture
+
+Measurements were recorded locally on 4 December 2026. Lighthouse results, build times and dependency audit findings may vary across environments and future versions.
+
+## Getting Started
+
+### Prerequisites
+
+- Node.js 24 recommended
+- npm
+- Git
+- Python 3 for secure production preview
+- ImageMagick for optional social image regeneration
+
+### Installation
+
+```bash
+git clone https://github.com/syaker999/syaker-portfolio.git
+cd syaker-portfolio
+npm ci
+```
+
+The clone command will become available after the repository is published.
+
+### Development
+
+```bash
+npm run dev
+```
+
+Open:
+
+```text
+http://localhost:4321
+```
+
+### Production Build
+
+```bash
+npm run build
+```
+
+The build process:
+
+1. Generates static website pages.
+2. Optimizes and bundles production assets.
+3. Generates the XML sitemap.
+4. Calculates inline script hashes.
+5. Generates production security headers.
+
+Production output is stored in `dist/`.
+
+### Standard Preview
+
+```bash
+npm run preview
+```
+
+### Secure Production Preview
+
+```bash
+npm run build
+python3 scripts/preview-secure.py
+```
+
+Open:
+
+```text
+http://127.0.0.1:8080
+```
+
+The secure preview server supports:
+
+- Production security headers
+- Custom HTTP 404 responses
+- Disabled directory listings
+- Protection of the generated header configuration file
+- Local CSP enforcement testing
+
+This server is intended for local testing, not production hosting.
+
+### Dependency Audit
+
+```bash
+npm audit
+```
+
+### Regenerate Social Sharing Image
+
+```bash
+bash scripts/generate-og-image.sh
+```
+
+ImageMagick and the fonts referenced by the script are required.
+
+## Deployment
+
+The planned production hosting platform is Cloudflare Pages.
+
+| Configuration | Value |
+| --- | --- |
+| Framework | Astro |
+| Production branch | main |
+| Build command | npm run build |
+| Output directory | dist |
+| Node.js version | 24 |
+| Custom domain | syaker.com |
+
+The intended deployment workflow is:
+
+```mermaid
+flowchart LR
+    A[Local Development] --> B[Git Commit]
+    B --> C[GitHub Push]
+    C --> D[Cloudflare Build]
+    D --> E[Static Deployment]
+    E --> F[syaker.com]
+```
+
+Deployment and custom domain configuration are currently pending.
+
+## Roadmap
+
+- [x] Custom visual identity and design system
+- [x] Responsive portfolio implementation
+- [x] Professional experience and skills showcase
+- [x] Selected projects and credentials
+- [x] Asset and font optimization
+- [x] SEO and structured data
+- [x] Automated security header generation
+- [x] Custom branded 404 page
+- [x] Local production testing
+- [ ] GitHub repository publication
+- [ ] Cloudflare Pages deployment
+- [ ] Custom domain and HTTPS verification
+- [ ] Live performance and security validation
+- [ ] Google Search Console integration
+- [ ] Detailed technical project case studies
+
+## Author
+
+**Abdul Syakir Imran**
+
+Cybersecurity Engineer | Engineer / Developer / Builder
+
+- Portfolio: https://syaker.com (planned launch)
+- GitHub: https://github.com/syaker999
+- LinkedIn: https://www.linkedin.com/in/syaker/
+- Email: hello@syaker.com
+- Location: Malaysia
+
+## Licensing
+
+Copyright © 2026 Abdul Syakir Imran (SYAKER).
+
+**All rights reserved.**
+
+This repository is publicly available for professional showcasing, technical evaluation, and educational reference.
+
+The original source code, personal content, visual design, and branding assets are not distributed under an open-source license.
+
+Third-party dependencies, fonts, icons, and libraries remain subject to their respective licenses.
+
+See the [LICENSE](./LICENSE) file for further details.
+
+For permission requests, contact [hello@syaker.com](mailto:hello@syaker.com).
+
+---
+
+<p align="center">
+  <img src="./public/images/logo-brand.webp" alt="SYAKER logo" width="64" />
+</p>
+
+<p align="center">
+  <strong>SYAKER.</strong>
+  <br />
+  Build. Secure. Automate.
+  <br /><br />
+  SYSTEM STATUS // OPERATIONAL
+</p>
