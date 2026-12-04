@@ -1,24 +1,46 @@
-# build output
+# Build output
 dist/
-# generated types
+
+# Generated Astro files
 .astro/
 
-# dependencies
+# Dependencies
 node_modules/
 
-# logs
+# Logs
+*.log
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 
-
-# environment variables
+# Environment variables and secrets
 .env
-.env.production
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
+.npmrc
 
-# macOS-specific files
+# Private keys and certificates
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Cloudflare local development
+.wrangler/
+
+# Operating system files
 .DS_Store
+Thumbs.db
 
-# jetbrains setting folder
+# IDE settings
 .idea/
+
+# Temporary files
+*.tmp
+*.bak
+*.swp
+*~

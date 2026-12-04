@@ -5,12 +5,14 @@ interface Props {
   title?: string;
   description?: string;
   image?: string;
+  noindex?: boolean;
 }
 
 const {
   title = siteConfig.title,
   description = siteConfig.description,
   image = siteConfig.ogImage,
+  noindex = false,
 } = Astro.props;
 
 const canonicalURL = new URL(
@@ -76,11 +78,15 @@ const structuredData = {
 
 <meta name="description" content={description} />
 <meta name="author" content={siteConfig.fullName} />
-<meta name="robots" content="index, follow" />
+<meta name="robots" content={noindex ? "noindex, follow" : "index, follow"}/>
 <meta name="theme-color" content={siteConfig.themeColor} />
 
-<link rel="canonical" href={canonicalURL.href} />
+{!noindex && (
+  <link rel="canonical" href={canonicalURL.href} />
+)}
 
+{!noindex && (
+  <>
 <!-- Open Graph -->
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content={siteConfig.name} />
@@ -106,3 +112,5 @@ const structuredData = {
   type="application/ld+json"
   set:html={JSON.stringify(structuredData)}
 />
+  </>
+)}

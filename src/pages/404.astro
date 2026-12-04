@@ -1,0 +1,245 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="404 — Connection Interrupted | SYAKER"
+  description="The requested page could not be found. Return to the SYAKER portfolio."
+  noindex={true}
+>
+  <div class="flex min-h-screen flex-col">
+
+    <!-- Brand Header -->
+    <header class="border-b border-cyan-core/10">
+      <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-6 py-5">
+
+        <a
+          href="/"
+          aria-label="SYAKER homepage"
+          class="flex items-center gap-3"
+        >
+          <img
+            src="/images/logo-brand.webp"
+            alt=""
+            width="40"
+            height="40"
+            class="rounded-lg"
+          />
+
+          <span class="font-display text-xl font-bold tracking-[0.2em]">
+            SYAKER<span class="text-cyan-core">.</span>
+          </span>
+        </a>
+
+        <span class="hidden font-terminal text-xs tracking-widest text-muted sm:block">
+          SYSTEM // ERROR
+        </span>
+
+      </div>
+    </header>
+
+    <!-- Error Interface -->
+    <main class="flex flex-1 items-center justify-center px-5 py-12">
+      <section
+        aria-labelledby="error-title"
+        class="error-panel relative w-full max-w-3xl overflow-hidden rounded-2xl border border-cyan-core/20 bg-void/80 px-6 py-10 text-center sm:px-12 sm:py-14"
+      >
+
+        <!-- Corner Decorations -->
+        <div aria-hidden="true" class="corner corner-tl"></div>
+        <div aria-hidden="true" class="corner corner-tr"></div>
+        <div aria-hidden="true" class="corner corner-bl"></div>
+        <div aria-hidden="true" class="corner corner-br"></div>
+
+        <!-- Error Status -->
+        <div class="inline-flex items-center gap-2 rounded-full border border-red-400/20 bg-red-400/5 px-4 py-2">
+          <span
+            aria-hidden="true"
+            class="h-2 w-2 rounded-full bg-red-400 animate-pulse"
+          ></span>
+
+          <span class="font-terminal text-xs tracking-[0.2em] text-red-400">
+            SIGNAL LOST
+          </span>
+        </div>
+
+        <!-- Error Code -->
+        <div class="error-visual relative mx-auto my-6 flex aspect-square w-full max-w-72 items-center justify-center sm:max-w-80">
+
+          <div aria-hidden="true" class="error-ring ring-outer"></div>
+          <div aria-hidden="true" class="error-ring ring-inner"></div>
+          <div aria-hidden="true" class="error-ring ring-orbit"></div>
+
+          <div class="relative z-10">
+            <div class="error-code font-display text-8xl font-bold leading-none text-cyan-core sm:text-9xl">
+              404
+            </div>
+
+            <p class="mt-4 font-terminal text-[10px] tracking-widest text-muted sm:text-xs">
+              ERR_ROUTE_NOT_FOUND
+            </p>
+          </div>
+
+        </div>
+
+        <!-- Error Description -->
+        <h1
+          id="error-title"
+          class="font-display text-3xl font-bold text-ice sm:text-4xl"
+        >
+          Connection Interrupted<span class="text-cyan-core">.</span>
+        </h1>
+
+        <p class="mx-auto mt-4 max-w-md text-sm leading-relaxed text-muted sm:text-base">
+          The requested destination could not be located within the system.
+          The page may have been moved, removed, or never existed.
+        </p>
+
+        <!-- Recovery Actions -->
+        <div class="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+
+          <a
+            href="/"
+            class="inline-flex items-center justify-center gap-3 rounded-lg bg-cyan-core px-6 py-4 font-terminal text-xs font-semibold tracking-wider text-void transition-colors hover:bg-cyan-light"
+          >
+            <span aria-hidden="true">←</span>
+            RETURN TO HOME
+          </a>
+
+          <a
+            href="/#contact"
+            class="inline-flex items-center justify-center gap-3 rounded-lg border border-cyan-core/30 px-6 py-4 font-terminal text-xs tracking-wider text-cyan-core transition-colors hover:bg-cyan-core/10"
+          >
+            CONTACT
+            <span aria-hidden="true">↗</span>
+          </a>
+
+        </div>
+
+        <!-- System Status -->
+        <div class="mt-10 border-t border-cyan-core/10 pt-6">
+          <div class="flex flex-wrap items-center justify-center gap-2">
+            <span
+              aria-hidden="true"
+              class="h-2 w-2 rounded-full bg-cyan-core"
+            ></span>
+
+            <span class="font-terminal text-[10px] tracking-widest text-muted">
+              SYSTEM STATUS // OPERATIONAL
+            </span>
+          </div>
+        </div>
+
+      </section>
+    </main>
+
+    <!-- Minimal Footer -->
+    <footer class="border-t border-cyan-core/10 px-6 py-5 text-center">
+      <p class="font-terminal text-xs tracking-wider text-muted">
+        SYAKER // BUILD. SECURE. AUTOMATE.
+      </p>
+    </footer>
+
+  </div>
+</BaseLayout>
+
+<style>
+  .error-panel {
+    box-shadow:
+      0 0 80px rgba(0, 229, 255, 0.035),
+      inset 0 0 40px rgba(0, 229, 255, 0.015);
+  }
+
+  .error-visual {
+    background: radial-gradient(
+      circle,
+      rgba(0, 229, 255, 0.07),
+      transparent 70%
+    );
+  }
+
+  .error-ring {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  .ring-outer {
+    inset: 0;
+    border: 1px dashed rgba(0, 229, 255, 0.2);
+    animation: error-orbit 45s linear infinite;
+  }
+
+  .ring-inner {
+    inset: 12%;
+    border: 1px solid rgba(0, 229, 255, 0.12);
+  }
+
+  .ring-orbit {
+    inset: 5%;
+    border: 2px solid transparent;
+    border-top-color: rgba(0, 229, 255, 0.65);
+    border-bottom-color: rgba(0, 229, 255, 0.2);
+    animation: error-orbit 18s linear infinite reverse;
+  }
+
+  .error-code {
+    text-shadow:
+      0 0 24px rgba(0, 229, 255, 0.25),
+      0 0 60px rgba(0, 229, 255, 0.1);
+  }
+
+  .corner {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    border-color: rgba(0, 229, 255, 0.45);
+    border-style: solid;
+    border-width: 0;
+    pointer-events: none;
+  }
+
+  .corner-tl {
+    top: 12px;
+    left: 12px;
+    border-top-width: 2px;
+    border-left-width: 2px;
+  }
+
+  .corner-tr {
+    top: 12px;
+    right: 12px;
+    border-top-width: 2px;
+    border-right-width: 2px;
+  }
+
+  .corner-bl {
+    bottom: 12px;
+    left: 12px;
+    border-bottom-width: 2px;
+    border-left-width: 2px;
+  }
+
+  .corner-br {
+    bottom: 12px;
+    right: 12px;
+    border-bottom-width: 2px;
+    border-right-width: 2px;
+  }
+
+  @keyframes error-orbit {
+    from {
+      transform: rotate(0deg);
+    }
+
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .error-ring {
+      animation: none;
+    }
+  }
+</style>

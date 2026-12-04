@@ -7,11 +7,13 @@ import { siteConfig } from '../data/site';
 interface Props {
   title?: string;
   description?: string;
+  noindex?: boolean;
 }
 
 const {
   title = siteConfig.title,
   description = siteConfig.description,
+  noindex = false,
 } = Astro.props;
 ---
 
@@ -28,13 +30,28 @@ const {
     <SEO
       title={title}
       description={description}
+      noindex={noindex}
     />
 
+    <!-- Brand Icons -->
     <link
       rel="icon"
       type="image/png"
       sizes="64x64"
       href="/favicon.png"
+    />
+
+    <link
+      rel="icon"
+      type="image/x-icon"
+      sizes="16x16 32x32 48x48 64x64"
+      href="/favicon.ico"
+    />
+
+    <link
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href="/apple-touch-icon.png"
     />
   </head>
 
