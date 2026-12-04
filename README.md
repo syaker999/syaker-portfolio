@@ -18,7 +18,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Status-Pre--Launch-00E5FF?style=flat-square" alt="Project status" />
+  <img src="https://img.shields.io/badge/Status-Live-00E5FF?style=flat-square" alt="Project status" />
   <img src="https://img.shields.io/badge/Architecture-Static-00E5FF?style=flat-square" alt="Static architecture" />
   <img src="https://img.shields.io/badge/Security-CSP_Enabled-00E5FF?style=flat-square" alt="Content Security Policy" />
 </p>
@@ -33,9 +33,9 @@ The website combines a TRON-inspired visual identity with a lightweight static a
 
 Rather than relying on a pre-built portfolio template, the interface is implemented using modular Astro components and a custom design system.
 
-**Target domain:** https://syaker.com
+**Live website:** [https://syaker.com/](https://syaker.com/)
 
-**Deployment target:** Cloudflare Pages
+**Production hosting:** Cloudflare Pages
 
 ## Design Philosophy
 
@@ -63,6 +63,9 @@ The visual identity combines dark surfaces, cyan accents, orbital animations, te
 - Custom branded HTTP 404 page
 - Automated production security header generation
 - Local security-enabled production preview
+- Automated GitHub-to-Cloudflare Pages deployment
+- Cloudflare Web Analytics
+- Google Search Console integration
 
 ## Technology Stack
 
@@ -79,7 +82,7 @@ The visual identity combines dark surfaces, cyan accents, orbital animations, te
 | ImageMagick | Brand asset and social image generation |
 | Git | Version control |
 | GitHub | Source code repository |
-| Cloudflare Pages | Planned production hosting |
+| Cloudflare Pages | Production hosting |
 
 ## Architecture
 
@@ -94,7 +97,7 @@ flowchart TD
     E --> F[Security Header Generator]
     F --> G[Production Distribution]
     G --> H[Local Secure Preview]
-    G --> I[Cloudflare Pages - Planned]
+    G --> I[Cloudflare Pages]
     I --> J[syaker.com]
 ```
 
@@ -168,13 +171,47 @@ This allows authorized inline scripts to execute without enabling `unsafe-inline
 
 Inline styles remain permitted for existing component styling requirements.
 
-Production security headers are generated automatically into `dist/_headers`, which is intended for Cloudflare Pages.
+Production security headers are generated automatically into `dist/_headers`, which is consumed by Cloudflare Pages.
 
-Security controls have been tested locally. Production enforcement will be verified after deployment.
+Production header enforcement has been verified on the custom domain. Cloudflare Web Analytics is authorized through `https://static.cloudflareinsights.com` in `script-src` and `https://cloudflareinsights.com` in `connect-src`, while retaining build-generated script hashes and blocking inline event handlers.
+
+Cloudflare provides HTTPS, HTTP-to-HTTPS redirects, canonical domain redirects and HSTS (initial 30-day duration). TLS 1.2 is the configured minimum.
+
+### Recorded Security Assessments
+
+| Assessment | Result |
+| --- | --- |
+| HTTP Observatory | A+ (105/100) |
+| SSL Labs | A |
+| Security Headers | A+ |
+
+These results were recorded before the final analytics CSP changes. They are point-in-time configuration assessments, not a comprehensive security audit.
 
 ## Performance
 
-### Local Lighthouse Baseline
+### Production PageSpeed Insights Baseline
+
+Recorded on 5 December 2026 at https://syaker.com/ with Cloudflare Web Analytics enabled.
+
+| Category | Desktop | Mobile |
+| --- | ---: | ---: |
+| Performance | 100 | 98 |
+| Accessibility | 100 | 100 |
+| Best Practices | 100 | 100 |
+| SEO | 100 | 100 |
+| Agentic Browsing | 2/2 | 2/2 |
+
+| Metric | Desktop | Mobile |
+| --- | ---: | ---: |
+| First Contentful Paint | 0.3 s | 0.9 s |
+| Largest Contentful Paint | 0.5 s | 0.9 s |
+| Total Blocking Time | 0 ms | 0 ms |
+| Cumulative Layout Shift | 0.007 | 0.007 |
+| Speed Index | 0.4 s | 3.8 s |
+
+These are laboratory measurements; sufficient real-user field data was not available at the time of testing.
+
+### Historical Local Lighthouse Baseline
 
 | Category | Desktop | Mobile |
 | --- | ---: | ---: |
@@ -183,7 +220,7 @@ Security controls have been tested locally. Production enforcement will be verif
 | Best Practices | 100 | 100 |
 | SEO | 100 | 100 |
 
-### Build Metrics
+### Historical Local Build Metrics
 
 | Metric | Result |
 | --- | --- |
@@ -220,8 +257,6 @@ git clone https://github.com/syaker999/syaker-portfolio.git
 cd syaker-portfolio
 npm ci
 ```
-
-The clone command will become available after the repository is published.
 
 ### Development
 
@@ -296,7 +331,7 @@ ImageMagick and the fonts referenced by the script are required.
 
 ## Deployment
 
-The planned production hosting platform is Cloudflare Pages.
+The production website is hosted on Cloudflare Pages and deployed automatically from the GitHub `main` branch.
 
 | Configuration | Value |
 | --- | --- |
@@ -307,7 +342,7 @@ The planned production hosting platform is Cloudflare Pages.
 | Node.js version | 24 |
 | Custom domain | syaker.com |
 
-The intended deployment workflow is:
+The production deployment workflow is:
 
 ```mermaid
 flowchart LR
@@ -318,7 +353,20 @@ flowchart LR
     E --> F[syaker.com]
 ```
 
-Deployment and custom domain configuration are currently pending.
+Production deployment, custom domain HTTPS, canonical redirects and automatic redeployment have been verified.
+
+## Analytics and Search Visibility
+
+- Cloudflare Web Analytics is operational; initial visit reporting has been observed.
+- Google Search Console domain ownership is verified through DNS.
+- The XML sitemap index has been submitted successfully.
+- Google live URL inspection confirmed that the homepage can be indexed and detected one valid ProfilePage structured data item.
+- Homepage indexing has been requested; actual indexing and sitemap page discovery remain pending.
+- LinkedIn Post Inspector successfully retrieved the branded social preview and canonical URL.
+
+## Maintenance
+
+Review dependency audit findings, production headers, deployment status, analytics and search indexing periodically. Re-run performance and security assessments after significant changes. Keep generated assets and sitemap output synchronized through the production build.
 
 ## Roadmap
 
@@ -331,11 +379,14 @@ Deployment and custom domain configuration are currently pending.
 - [x] Automated security header generation
 - [x] Custom branded 404 page
 - [x] Local production testing
-- [ ] GitHub repository publication
-- [ ] Cloudflare Pages deployment
-- [ ] Custom domain and HTTPS verification
-- [ ] Live performance and security validation
-- [ ] Google Search Console integration
+- [x] GitHub repository publication
+- [x] Cloudflare Pages deployment
+- [x] Custom domain and HTTPS verification
+- [x] Live performance and security validation
+- [x] Cloudflare Web Analytics integration
+- [x] LinkedIn social preview validation
+- [x] Google Search Console integration
+- [ ] Confirm Google indexing and sitemap discovery
 - [ ] Detailed technical project case studies
 
 ## Author
@@ -344,7 +395,7 @@ Deployment and custom domain configuration are currently pending.
 
 Cybersecurity Engineer | Engineer / Developer / Builder
 
-- Portfolio: https://syaker.com (planned launch)
+- Portfolio: https://syaker.com/
 - GitHub: https://github.com/syaker999
 - LinkedIn: https://www.linkedin.com/in/syaker/
 - Email: hello@syaker.com
