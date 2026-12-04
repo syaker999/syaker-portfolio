@@ -63,7 +63,7 @@ for (const file of htmlFiles) {
 
 const csp = [
   "default-src 'self'",
-  `script-src 'self' ${[...scriptHashes].join(' ')}`.trim(),
+  `script-src 'self' https://static.cloudflareinsights.com ${[...scriptHashes].join(' ')}`.trim(),
   "script-src-attr 'none'",
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data:",
