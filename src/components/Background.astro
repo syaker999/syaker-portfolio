@@ -1,9 +1,15 @@
+---
+import LivingGrid from './LivingGrid.astro';
+---
 
 <div class="background-system" aria-hidden="true">
   <div class="ambient-glow glow-primary"></div>
   <div class="ambient-glow glow-secondary"></div>
   <div class="digital-grid"></div>
   <div class="grid-floor"></div>
+
+  <LivingGrid />
+
   <div class="scanline"></div>
   <div class="vignette"></div>
 </div>
@@ -185,8 +191,19 @@
   }
 
   :global(html[data-experience="grid"]) .grid-floor {
-    opacity: 0.75;
-  }
+  opacity: 0.85;
+
+  background-image:
+    linear-gradient(
+      rgba(0, 229, 255, 0.22) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(0, 229, 255, 0.22) 1px,
+      transparent 1px
+    );
+}
 
   :global(html[data-experience="grid"]) .scanline {
     display: block;
