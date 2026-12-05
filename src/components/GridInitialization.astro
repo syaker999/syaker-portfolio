@@ -1,0 +1,304 @@
+
+<div
+  id="grid-initialization"
+  class="grid-initialization"
+  aria-hidden="true"
+  hidden
+>
+  <div class="initialization-background"></div>
+
+  <div class="initialization-content">
+
+    <div class="initialization-core">
+      <div class="initialization-ring ring-outer"></div>
+      <div class="initialization-ring ring-middle"></div>
+      <div class="initialization-ring ring-inner"></div>
+
+      <img
+        src="/images/logo-hero.webp"
+        alt=""
+        width="120"
+        height="120"
+        decoding="async"
+      />
+    </div>
+
+    <p class="initialization-eyebrow">
+      SYAKER // SYSTEM INTERFACE
+    </p>
+
+    <h2 class="initialization-title">
+      INITIALIZING GRID
+    </h2>
+
+    <p
+      class="initialization-status"
+      data-grid-init-status
+    >
+      ESTABLISHING CONNECTION
+    </p>
+
+    <div class="initialization-progress">
+      <div
+        class="initialization-progress-fill"
+        data-grid-init-progress
+      ></div>
+    </div>
+
+    <div class="initialization-meta">
+      <span>EXPERIENCE PROTOCOL</span>
+      <span data-grid-init-percent>00%</span>
+    </div>
+
+  </div>
+
+  <div class="initialization-footer">
+    <span>SYS // GRID ENVIRONMENT</span>
+    <span>PROTOCOL 01</span>
+  </div>
+</div>
+
+<style>
+  /* ========================================
+     SYAKER — GRID INITIALIZATION
+     ======================================== */
+
+  .grid-initialization {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    background: #05080f;
+    color: var(--color-cyan-core);
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 220ms ease;
+  }
+
+  .grid-initialization[hidden] {
+    display: none;
+  }
+
+  .grid-initialization.is-active {
+    opacity: 1;
+  }
+
+  /* Background environment */
+
+  .initialization-background {
+    position: absolute;
+    inset: 0;
+
+    background-image:
+      radial-gradient(
+        ellipse at center,
+        rgba(0, 229, 255, 0.07),
+        transparent 65%
+      ),
+      linear-gradient(
+        rgba(0, 229, 255, 0.035) 1px,
+        transparent 1px
+      ),
+      linear-gradient(
+        90deg,
+        rgba(0, 229, 255, 0.035) 1px,
+        transparent 1px
+      );
+
+    background-size:
+      100% 100%,
+      48px 48px,
+      48px 48px;
+  }
+
+  /* Initialization interface */
+
+  .initialization-content {
+    position: relative;
+    width: min(85%, 440px);
+    text-align: center;
+  }
+
+  /* Identity core */
+
+  .initialization-core {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 180px;
+    aspect-ratio: 1;
+    margin: 0 auto 32px;
+  }
+
+  .initialization-core img {
+    position: relative;
+    width: 65%;
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: contain;
+    border-radius: 50%;
+    box-shadow: 0 0 35px rgba(0, 229, 255, 0.15);
+  }
+
+  .initialization-ring {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  .ring-outer {
+    inset: 0;
+    border: 1px solid rgba(0, 229, 255, 0.2);
+  }
+
+  .ring-middle {
+    inset: 7%;
+    border: 1px dashed rgba(0, 229, 255, 0.6);
+    animation: initialization-rotate 8s linear infinite;
+  }
+
+  .ring-inner {
+    inset: 13%;
+    border: 2px solid transparent;
+    border-top-color: #00e5ff;
+    border-bottom-color: rgba(0, 229, 255, 0.35);
+    animation: initialization-rotate 2s linear infinite reverse;
+  }
+
+  /* Typography */
+
+  .initialization-eyebrow {
+    margin-bottom: 12px;
+    font-family: var(--font-terminal);
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    color: var(--color-muted);
+  }
+
+  .initialization-title {
+    font-family: var(--font-display);
+    font-size: clamp(22px, 5vw, 32px);
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    color: var(--color-cyan-core);
+  }
+
+  .initialization-status {
+    min-height: 20px;
+    margin-top: 14px;
+    font-family: var(--font-terminal);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    color: var(--color-cyan-light);
+  }
+
+  /* Progress indicator */
+
+  .initialization-progress {
+    position: relative;
+    height: 3px;
+    margin-top: 24px;
+    overflow: hidden;
+    background: rgba(0, 229, 255, 0.12);
+  }
+
+  .initialization-progress-fill {
+    position: absolute;
+    inset: 0;
+    background: #00e5ff;
+    box-shadow: 0 0 12px #00e5ff;
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+
+  .initialization-progress-fill[data-running] {
+    animation: initialization-progress 1400ms linear forwards;
+  }
+
+  .initialization-meta {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 12px;
+    font-family: var(--font-terminal);
+    font-size: 10px;
+    letter-spacing: 0.06em;
+    color: var(--color-muted);
+  }
+
+  [data-grid-init-percent] {
+    color: var(--color-cyan-core);
+  }
+
+  /* Footer telemetry */
+
+  .initialization-footer {
+    position: absolute;
+    right: 24px;
+    bottom: 24px;
+    left: 24px;
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--font-terminal);
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    color: var(--color-muted);
+    opacity: 0.65;
+  }
+
+  /* Animations */
+
+  @keyframes initialization-rotate {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @keyframes initialization-progress {
+    from {
+      transform: scaleX(0);
+    }
+
+    to {
+      transform: scaleX(1);
+    }
+  }
+
+  /* Mobile optimization */
+
+  @media (max-width: 768px) {
+    .initialization-core {
+      width: 140px;
+      margin-bottom: 24px;
+    }
+
+    .initialization-background {
+      background-size:
+        100% 100%,
+        32px 32px,
+        32px 32px;
+    }
+
+    .initialization-footer {
+      right: 16px;
+      bottom: 20px;
+      left: 16px;
+      font-size: 8px;
+      letter-spacing: 0.04em;
+    }
+  }
+
+  /* Accessibility */
+
+  @media (prefers-reduced-motion: reduce) {
+    .grid-initialization {
+      transition: none;
+    }
+
+    .initialization-ring,
+    .initialization-progress-fill[data-running] {
+      animation: none;
+    }
+  }
+</style>

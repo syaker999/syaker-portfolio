@@ -1,9 +1,18 @@
+
+import {
+  playGridInitialization,
+  cancelGridInitialization,
+  isGridInitializing,
+} from './grid-initialization';
+
 export type ExperienceMode = 'professional' | 'grid';
 
 const STORAGE_KEY = 'syaker-experience';
 const DEFAULT_MODE: ExperienceMode = 'professional';
 
-function isExperienceMode(value: unknown): value is ExperienceMode {
+function isExperienceMode(
+  value: unknown,
+): value is ExperienceMode {
   return value === 'professional' || value === 'grid';
 }
 
@@ -25,7 +34,9 @@ export function getSavedExperience(): ExperienceMode {
 
 function syncControls(mode: ExperienceMode): void {
   document
-    .querySelectorAll<HTMLButtonElement>('[data-experience-option]')
+    .querySelectorAll<HTMLButtonElement>(
+      '[data-experience-option]',
+    )
     .forEach((button) => {
       const active = button.dataset.experienceOption === mode;
 
@@ -33,11 +44,29 @@ function syncControls(mode: ExperienceMode): void {
     });
 
   document
-    .querySelectorAll<HTMLElement>('[data-experience-status]')
+    .querySelectorAll<HTMLElement>(
+      '[data-experience-status]',
+    )
     .forEach((element) => {
       element.textContent =
         mode === 'grid' ? 'GRID ACTIVE' : 'SYSTEM ONLINE';
     });
+}
+
+function dispatchExperienceChange(
+  mode: ExperienceMode,
+  previous: ExperienceMode,
+): void {
+  if (previous === mode) return;
+
+  window.dispatchEvent(
+    new CustomEvent('syaker:experience-change', {
+      detail: {
+        mode,
+        previous,
+      },
+    }),
+  );
 }
 
 export function setExperience(mode: ExperienceMode): void {
@@ -55,16 +84,28 @@ export function setExperience(mode: ExperienceMode): void {
 
   syncControls(mode);
 
-  if (previous !== mode) {
-    window.dispatchEvent(
-      new CustomEvent('syaker:experience-change', {
-        detail: {
-          mode,
-          previous,
-        },
-      }),
-    );
+  dispatchExperienceChange(mode, previous);
+}
+
+function requestExperience(mode: ExperienceMode): void {
+  const current = getExperience();
+
+  // Professional Mode can cancel an active sequence.
+  if (mode === 'professional') {
+    cancelGridInitialization();
+
+    setExperience('professional');
+    return;
   }
+
+  // Ignore repeated Grid Mode selections.
+  if (current === 'grid' || isGridInitializing()) {
+    return;
+  }
+
+  playGridInitialization(() => {
+    setExperience('grid');
+  });
 }
 
 export function initializeExperience(): void {
@@ -75,19 +116,25 @@ export function initializeExperience(): void {
   syncControls(mode);
 
   document
-    .querySelectorAll<HTMLButtonElement>('[data-experience-option]')
+    .querySelectorAll<HTMLButtonElement>(
+      '[data-experience-option]',
+    )
     .forEach((button) => {
       button.addEventListener('click', () => {
         const selected = button.dataset.experienceOption;
 
         if (isExperienceMode(selected)) {
-          setExperience(selected);
+          requestExperience(selected);
         }
       });
     });
 
   window.addEventListener('storage', (event) => {
-    if (event.key !== STORAGE_KEY && event.key !== null) return;
+    if (event.key !== STORAGE_KEY && event.key !== null) {
+      return;
+    }
+
+    cancelGridInitialization();
 
     const previous = getExperience();
     const mode = getSavedExperience();
@@ -96,15 +143,34 @@ export function initializeExperience(): void {
 
     syncControls(mode);
 
-    if (previous !== mode) {
-      window.dispatchEvent(
-        new CustomEvent('syaker:experience-change', {
-          detail: {
-            mode,
-            previous,
-          },
-        }),
-      );
+    dispatchExperienceChange(mode, previous);
+  });
+
+  // Avoid leaving an initialization overlay active
+  // when the visitor switches to another browser tab.
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden && isGridInitializing()) {
+      cancelGridInitialization();
+
+      setExperience('grid');
     }
   });
+
+  // Allow the visitor to cancel the cinematic transition.
+  window.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && isGridInitializing()) {
+      cancelGridInitialization();
+    }
+  });
+
+  // Respect motion preferences changed during the sequence.
+  window
+    .matchMedia('(prefers-reduced-motion: reduce)')
+    .addEventListener('change', (event) => {
+      if (event.matches && isGridInitializing()) {
+        cancelGridInitialization();
+
+        setExperience('grid');
+      }
+    });
 }
