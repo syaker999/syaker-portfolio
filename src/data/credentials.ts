@@ -88,12 +88,6 @@ export const training: Credential[] = [
     issuer: 'Technical Training',
     type: 'Training Attendance',
   },
-  {
-    title: 'SecureKi IPAM',
-    issuer: 'SecureKi',
-    type: 'Product Training',
-    date: 'November 2026',
-  },
 ];
 
 export interface Education {
