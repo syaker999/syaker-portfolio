@@ -1,0 +1,538 @@
+
+---
+import {
+  Terminal,
+  Minus,
+  X,
+  ChevronRight,
+} from '@lucide/astro';
+
+import {
+  TERMINAL_VERSION,
+  TERMINAL_PROMPT,
+  terminalWelcome,
+} from '../data/terminal';
+---
+
+<div
+  id="grid-terminal"
+  class="grid-terminal"
+  hidden
+>
+  <!-- Floating launcher -->
+
+  <button
+    id="terminal-launcher"
+    class="terminal-launcher"
+    type="button"
+    aria-label="Open Grid Terminal"
+    aria-controls="terminal-window"
+    aria-expanded="false"
+    title="Open Grid Terminal"
+  >
+    <Terminal size={19} aria-hidden="true" />
+
+    <span>TERMINAL</span>
+
+    <span
+      class="launcher-indicator"
+      aria-hidden="true"
+    ></span>
+  </button>
+
+  <!-- Terminal window -->
+
+  <section
+    id="terminal-window"
+    class="terminal-window"
+    role="region"
+    aria-labelledby="terminal-title"
+    hidden
+  >
+    <!-- Header -->
+
+    <header class="terminal-header">
+
+      <div class="terminal-heading">
+
+        <div class="terminal-heading-icon">
+          <Terminal size={19} aria-hidden="true" />
+        </div>
+
+        <div>
+          <h2 id="terminal-title">
+            SYAKER // TERMINAL
+          </h2>
+
+          <p>PUBLIC ACCESS · SESSION 01</p>
+        </div>
+
+      </div>
+
+      <div class="terminal-controls">
+
+        <button
+          id="terminal-minimize"
+          type="button"
+          aria-label="Minimize terminal"
+          title="Minimize terminal"
+        >
+          <Minus size={18} aria-hidden="true" />
+        </button>
+
+        <button
+          id="terminal-close"
+          type="button"
+          aria-label="Close terminal"
+          title="Close terminal"
+        >
+          <X size={18} aria-hidden="true" />
+        </button>
+
+      </div>
+
+    </header>
+
+    <!-- Terminal output -->
+
+    <div
+      id="terminal-output"
+      class="terminal-output"
+      role="log"
+      aria-label="Terminal output"
+      aria-live="polite"
+      aria-relevant="additions"
+      tabindex="0"
+    >
+      {terminalWelcome.map((line) => (
+        <div
+          class="terminal-line"
+          data-tone={line.tone ?? 'normal'}
+        >
+          {line.text || '\u00a0'}
+        </div>
+      ))}
+    </div>
+
+    <!-- Command input -->
+
+    <form
+      id="terminal-form"
+      class="terminal-form"
+      autocomplete="off"
+    >
+
+      <label
+        for="terminal-input"
+        class="terminal-prompt"
+      >
+        {TERMINAL_PROMPT}
+      </label>
+
+      <input
+        id="terminal-input"
+        type="text"
+        aria-label="Terminal command"
+        placeholder="Type a command..."
+        autocomplete="off"
+        autocapitalize="off"
+        spellcheck="false"
+        maxlength="256"
+        enterkeyhint="send"
+      />
+
+      <button
+        type="submit"
+        class="terminal-submit"
+        aria-label="Execute command"
+        title="Execute command"
+      >
+        <ChevronRight size={20} aria-hidden="true" />
+      </button>
+
+    </form>
+
+    <!-- Status bar -->
+
+    <footer class="terminal-footer">
+
+      <span>
+        LOCAL SESSION · v{TERMINAL_VERSION}
+      </span>
+
+      <span class="terminal-connection">
+        <span aria-hidden="true"></span>
+        CONNECTED
+      </span>
+
+    </footer>
+
+  </section>
+
+</div>
+
+<style>
+  /* ========================================
+     SYAKER — GRID TERMINAL
+     ======================================== */
+
+  .grid-terminal {
+    position: fixed;
+    right: 28px;
+    bottom: 28px;
+    z-index: 60;
+    font-family: var(--font-terminal);
+  }
+
+  .grid-terminal[hidden],
+  .terminal-window[hidden],
+  .terminal-launcher[hidden] {
+    display: none;
+  }
+
+  /* Floating launcher */
+
+  .terminal-launcher {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 46px;
+    padding: 12px 16px;
+    border: 1px solid rgba(0, 229, 255, 0.35);
+    border-radius: 7px;
+    background: #0d1b2a;
+    color: var(--color-cyan-core);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    cursor: pointer;
+    box-shadow: 0 0 20px rgba(0, 229, 255, 0.08);
+    transition:
+      background 180ms ease,
+      border-color 180ms ease,
+      box-shadow 180ms ease;
+  }
+
+  .terminal-launcher:hover {
+    background: #102737;
+    border-color: rgba(0, 229, 255, 0.7);
+    box-shadow: 0 0 24px rgba(0, 229, 255, 0.18);
+  }
+
+  .launcher-indicator {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--color-cyan-core);
+    box-shadow: 0 0 8px var(--color-cyan-core);
+  }
+
+  /* Terminal window */
+
+  .terminal-window {
+    display: flex;
+    flex-direction: column;
+    width: min(680px, calc(100vw - 56px));
+    height: min(480px, calc(100dvh - 110px));
+    overflow: hidden;
+    border: 1px solid rgba(0, 229, 255, 0.4);
+    border-radius: 10px;
+    background: #05080f;
+    box-shadow:
+      0 16px 70px rgba(0, 0, 0, 0.6),
+      0 0 30px rgba(0, 229, 255, 0.07);
+  }
+
+  /* Header */
+
+  .terminal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+    gap: 12px;
+    padding: 14px 16px;
+    background: #0d1b2a;
+    border-bottom: 1px solid rgba(0, 229, 255, 0.2);
+  }
+
+  .terminal-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+  }
+
+  .terminal-heading-icon {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 36px;
+    height: 36px;
+    border: 1px solid rgba(0, 229, 255, 0.2);
+    border-radius: 6px;
+    color: var(--color-cyan-core);
+    background: rgba(0, 229, 255, 0.05);
+  }
+
+  .terminal-heading h2 {
+    margin: 0;
+    color: var(--color-cyan-light);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+  }
+
+  .terminal-heading p {
+    margin: 5px 0 0;
+    color: var(--color-muted);
+    font-size: 9px;
+    letter-spacing: 0.08em;
+  }
+
+  .terminal-controls {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    gap: 5px;
+  }
+
+  .terminal-controls button {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border: 1px solid transparent;
+    border-radius: 5px;
+    color: var(--color-muted);
+    cursor: pointer;
+    transition:
+      color 180ms ease,
+      background 180ms ease;
+  }
+
+  .terminal-controls button:hover {
+    color: var(--color-cyan-core);
+    background: rgba(0, 229, 255, 0.08);
+  }
+
+  #terminal-close:hover {
+    color: #f87171;
+    background: rgba(248, 113, 113, 0.08);
+  }
+
+  /* Output */
+
+  .terminal-output {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    overscroll-behavior: contain;
+    padding: 18px;
+    color: var(--color-ice);
+    font-size: 12px;
+    line-height: 1.75;
+    scrollbar-width: thin;
+    scrollbar-color: #164e63 transparent;
+  }
+
+  .terminal-output :global(.terminal-line) {
+    min-height: 1.75em;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  .terminal-output :global([data-tone="normal"]) {
+    color: var(--color-ice);
+  }
+
+  .terminal-output :global([data-tone="accent"]) {
+    color: var(--color-cyan-light);
+  }
+
+  .terminal-output :global([data-tone="success"]) {
+    color: #4ade80;
+  }
+
+  .terminal-output :global([data-tone="muted"]) {
+    color: var(--color-muted);
+  }
+
+  .terminal-output :global([data-tone="warning"]) {
+    color: #fbbf24;
+  }
+
+  .terminal-output :global([data-tone="error"]) {
+    color: #f87171;
+  }
+
+  .terminal-output :global([data-tone="command"]) {
+    color: var(--color-cyan-core);
+    margin-top: 10px;
+    font-weight: 500;
+  }
+
+  /* Command input */
+
+  .terminal-form {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    gap: 10px;
+    padding: 12px 16px;
+    border-top: 1px solid rgba(0, 229, 255, 0.15);
+    background: #080f19;
+  }
+
+  .terminal-prompt {
+    flex-shrink: 0;
+    color: var(--color-cyan-core);
+    font-size: 12px;
+    white-space: nowrap;
+  }
+
+  .terminal-form input {
+    flex: 1;
+    min-width: 0;
+    min-height: 36px;
+    border: none;
+    background: transparent;
+    color: var(--color-ice);
+    caret-color: var(--color-cyan-core);
+    font-family: inherit;
+    font-size: 14px;
+  }
+
+  .terminal-form input::placeholder {
+    color: #64748b;
+    font-size: 11px;
+  }
+
+  .terminal-submit {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 36px;
+    height: 36px;
+    border: 1px solid rgba(0, 229, 255, 0.2);
+    border-radius: 5px;
+    background: rgba(0, 229, 255, 0.05);
+    color: var(--color-cyan-core);
+    cursor: pointer;
+  }
+
+  .terminal-submit:hover {
+    background: rgba(0, 229, 255, 0.12);
+  }
+
+  /* Status bar */
+
+  .terminal-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+    gap: 8px;
+    padding: 9px 16px;
+    border-top: 1px solid rgba(0, 229, 255, 0.1);
+    background: #0d1b2a;
+    color: var(--color-muted);
+    font-size: 9px;
+    letter-spacing: 0.06em;
+  }
+
+  .terminal-connection {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--color-cyan-light);
+  }
+
+  .terminal-connection > span {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #4ade80;
+    box-shadow: 0 0 7px rgba(74, 222, 128, 0.6);
+  }
+
+  /* Mobile */
+
+  @media (max-width: 640px) {
+    .grid-terminal {
+      right: 12px;
+      bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    }
+
+    .terminal-window {
+      width: calc(100vw - 24px);
+      height: min(520px, calc(100dvh - 100px));
+      border-radius: 8px;
+    }
+
+    .terminal-header {
+      padding: 12px;
+    }
+
+    .terminal-heading {
+      gap: 8px;
+    }
+
+    .terminal-heading h2 {
+      font-size: 11px;
+    }
+
+    .terminal-heading p {
+      font-size: 8px;
+    }
+
+    .terminal-heading-icon {
+      width: 30px;
+      height: 30px;
+    }
+
+    .terminal-controls button {
+      width: 40px;
+      height: 40px;
+    }
+
+    .terminal-output {
+      padding: 14px;
+      font-size: 11px;
+    }
+
+    .terminal-form {
+      padding: 10px;
+      gap: 6px;
+    }
+
+    .terminal-prompt {
+      font-size: 10px;
+    }
+
+    .terminal-form input {
+      font-size: 16px;
+    }
+
+    .terminal-submit {
+      width: 44px;
+      height: 44px;
+    }
+
+    .terminal-footer {
+      padding: 9px 12px;
+      font-size: 8px;
+    }
+  }
+
+  /* Accessibility */
+
+  @media (prefers-reduced-motion: reduce) {
+    .terminal-launcher,
+    .terminal-controls button {
+      transition: none;
+    }
+  }
+</style>

@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import Background from '../components/Background.astro';
 import GridInitialization from '../components/GridInitialization.astro';
+import GridTerminal from '../components/GridTerminal.astro';
 import SEO from '../components/SEO.astro';
 import { siteConfig } from '../data/site';
 
@@ -78,14 +79,18 @@ const {
 
     <GridInitialization />
 
+    <GridTerminal />
+
     <div class="relative z-10 min-h-screen">
       <slot />
     </div>
 
     <script>
       import { initializeExperience } from '../scripts/experience';
+      import { initializeGridTerminal } from '../scripts/grid-terminal';
 
       initializeExperience();
+      initializeGridTerminal();
     </script>
   </body>
 </html>
