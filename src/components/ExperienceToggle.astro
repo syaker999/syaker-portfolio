@@ -1,0 +1,83 @@
+---
+import { BriefcaseBusiness, Hexagon } from '@lucide/astro';
+---
+
+<div
+  class="experience-toggle"
+  role="group"
+  aria-label="Website experience mode"
+>
+  <button
+    type="button"
+    data-experience-option="professional"
+    aria-label="Professional Mode"
+    aria-pressed="true"
+    title="Professional Mode"
+  >
+    <BriefcaseBusiness size={14} aria-hidden="true" />
+    <span>PRO</span>
+  </button>
+
+  <button
+    type="button"
+    data-experience-option="grid"
+    aria-label="Grid Mode"
+    aria-pressed="false"
+    title="Enter the Grid"
+  >
+    <Hexagon size={14} aria-hidden="true" />
+    <span>GRID</span>
+  </button>
+</div>
+
+<style>
+  .experience-toggle {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+    gap: 3px;
+    padding: 3px;
+    border: 1px solid rgba(0, 229, 255, 0.18);
+    border-radius: 7px;
+    background: rgba(5, 8, 15, 0.8);
+  }
+
+  .experience-toggle button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 34px;
+    padding: 6px 9px;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    color: var(--color-muted);
+    font-family: var(--font-terminal);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+      color 180ms ease,
+      background 180ms ease,
+      border-color 180ms ease,
+      box-shadow 180ms ease;
+  }
+
+  .experience-toggle button:hover {
+    color: var(--color-cyan-core);
+    background: rgba(0, 229, 255, 0.05);
+  }
+
+  .experience-toggle button[aria-pressed="true"] {
+    color: var(--color-cyan-core);
+    background: rgba(0, 229, 255, 0.1);
+    border-color: rgba(0, 229, 255, 0.25);
+  }
+
+  .experience-toggle
+    button[data-experience-option="grid"][aria-pressed="true"] {
+    box-shadow: 0 0 12px rgba(0, 229, 255, 0.12);
+  }
+</style>

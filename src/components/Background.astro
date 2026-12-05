@@ -155,4 +155,56 @@
       animation: none;
     }
   }
+  /* ========================================
+     EXPERIENCE MODE
+     ======================================== */
+
+  :global(html[data-experience="professional"]) .ambient-glow {
+    animation-play-state: paused;
+    opacity: 0.65;
+  }
+
+  :global(html[data-experience="professional"]) .digital-grid {
+    opacity: 0.65;
+  }
+
+  :global(html[data-experience="professional"]) .grid-floor {
+    opacity: 0.25;
+  }
+
+  :global(html[data-experience="professional"]) .scanline {
+    display: none;
+  }
+
+  :global(html[data-experience="grid"]) .ambient-glow {
+    opacity: 1;
+  }
+
+  :global(html[data-experience="grid"]) .digital-grid {
+    opacity: 1;
+  }
+
+  :global(html[data-experience="grid"]) .grid-floor {
+    opacity: 0.75;
+  }
+
+  :global(html[data-experience="grid"]) .scanline {
+    display: block;
+  }
+
+  @media (max-width: 768px) {
+    :global(html[data-experience="professional"]) .grid-floor {
+      opacity: 0.15;
+    }
+
+    :global(html[data-experience="grid"]) .grid-floor {
+      opacity: 0.4;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :global(html[data-experience="grid"]) .scanline {
+      display: none;
+    }
+  }
 </style>

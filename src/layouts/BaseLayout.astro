@@ -18,10 +18,26 @@ const {
 ---
 
 <!doctype html>
-<html lang={siteConfig.language}>
+<html
+  lang={siteConfig.language}
+  data-experience="professional"
+>
   <head>
     <meta charset="UTF-8" />
+<!-- Initialize saved experience before first paint -->
+<script is:inline>
+  (() => {
+    try {
+      const saved = localStorage.getItem('syaker-experience');
 
+      document.documentElement.dataset.experience =
+        saved === 'grid' ? 'grid' : 'professional';
+    } catch {
+      document.documentElement.dataset.experience =
+        'professional';
+    }
+  })();
+</script>
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0"
@@ -63,5 +79,10 @@ const {
       <slot />
     </div>
 
+    <script>
+      import { initializeExperience } from '../scripts/experience';
+
+      initializeExperience();
+    </script>
   </body>
 </html>

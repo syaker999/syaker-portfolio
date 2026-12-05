@@ -1,6 +1,7 @@
 ---
 import { Menu, X } from '@lucide/astro';
 import BrandIcon from './BrandIcon.astro';
+import ExperienceToggle from './ExperienceToggle.astro';
 
 const links = [
   { label: 'Home', href: '#home' },
@@ -35,8 +36,10 @@ const links = [
       </span>
     </a>
 
-    <!-- Desktop navigation -->
-    <div class="hidden items-center gap-8 lg:flex">
+    <!-- Desktop actions -->
+    <div class="hidden items-center gap-3 xl:flex">
+
+      <ExperienceToggle />
       {links.map((link) => (
         <a
           href={link.href}
@@ -106,6 +109,22 @@ const links = [
   >
 
     <div class="flex flex-col gap-5">
+    <div class="flex items-center justify-between gap-3 border-b border-cyan-core/10 pb-5">
+  <div>
+    <p class="font-terminal text-[10px] tracking-widest text-cyan-core">
+      EXPERIENCE
+    </p>
+
+    <p
+      data-experience-status
+      class="mt-1 font-terminal text-[10px] text-muted"
+    >
+      SYSTEM ONLINE
+    </p>
+  </div>
+
+  <ExperienceToggle />
+</div>
       {links.map((link) => (
         <a
           href={link.href}
