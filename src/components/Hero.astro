@@ -11,15 +11,15 @@ import IdentityCore from './IdentityCore.astro';
 
 <section
   id="home"
-  class="relative mx-auto flex min-h-[calc(100svh-80px)] max-w-7xl flex-col justify-center px-6 py-20 lg:px-10"
+  class="relative mx-auto flex min-h-[calc(100svh-80px)] max-w-7xl flex-col justify-center px-5 py-12 sm:px-6 sm:py-16 lg:px-10 lg:py-20"
 >
 
-  <div class="grid items-center gap-16 lg:grid-cols-[1.2fr_1fr]">
+  <div class="grid items-center gap-10 sm:gap-12 lg:grid-cols-[1.2fr_1fr] lg:gap-16">
 
     <!-- Professional introduction -->
     <div>
 
-      <div class="mb-8 flex items-center gap-3 font-terminal text-xs tracking-[0.25em] text-cyan-core">
+      <div class="mb-6 flex items-center gap-3 font-terminal sm:mb-8 text-xs tracking-[0.25em] text-cyan-core">
         <span class="relative flex h-2.5 w-2.5">
           <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-cyan-core opacity-50"></span>
           <span class="relative inline-flex h-2.5 w-2.5 rounded-full bg-cyan-core"></span>
@@ -33,7 +33,7 @@ import IdentityCore from './IdentityCore.astro';
         Hello, I'm
       </p>
 
-      <h1 class="font-display text-6xl font-bold leading-none tracking-[0.06em] text-ice sm:text-7xl lg:text-8xl">
+      <h1 class="font-display text-[clamp(2.5rem,13vw,3.75rem)] font-bold leading-none tracking-[0.06em] text-ice sm:text-7xl lg:text-8xl">
         SYAKER<span class="text-cyan-core">.</span>
       </h1>
 
@@ -45,7 +45,7 @@ import IdentityCore from './IdentityCore.astro';
         ENGINEER / DEVELOPER / BUILDER
       </p>
 
-      <p class="mt-8 font-display text-2xl text-ice">
+      <p class="mt-6 font-display text-xl text-ice sm:mt-8 sm:text-2xl">
         Build. Secure. Automate.
       </p>
 
@@ -57,7 +57,7 @@ import IdentityCore from './IdentityCore.astro';
       </p>
 
       <!-- Call to action -->
-      <div class="mt-9 flex flex-wrap gap-4">
+      <div class="mt-8 flex flex-wrap gap-3 sm:mt-9 sm:gap-4">
 
         <a
           href="#projects"
@@ -77,14 +77,14 @@ import IdentityCore from './IdentityCore.astro';
       </div>
 
       <!-- Social links -->
-      <div class="mt-10 flex flex-wrap items-center gap-6 text-muted">
+      <div class="mt-8 flex flex-wrap items-center gap-3 text-muted sm:mt-10 sm:gap-6">
 
         <a
           href="https://github.com/syaker999"
           target="_blank"
           rel="noopener noreferrer"
           aria-label="GitHub"
-          class="transition-colors hover:text-cyan-core"
+          class="hero-social-link transition-colors hover:text-cyan-core"
         >
           <BrandIcon name="github" size={21} />
         </a>
@@ -94,7 +94,7 @@ import IdentityCore from './IdentityCore.astro';
           target="_blank"
           rel="noopener noreferrer"
           aria-label="LinkedIn"
-          class="transition-colors hover:text-cyan-core"
+          class="hero-social-link transition-colors hover:text-cyan-core"
         >
           <BrandIcon name="linkedin" size={21} />
         </a>
@@ -102,7 +102,7 @@ import IdentityCore from './IdentityCore.astro';
         <a
           href="mailto:hello@syaker.com"
           aria-label="Send email"
-          class="transition-colors hover:text-cyan-core"
+          class="hero-social-link transition-colors hover:text-cyan-core"
         >
           <Mail size={21} />
         </a>
@@ -130,7 +130,7 @@ import IdentityCore from './IdentityCore.astro';
   <!-- Scroll indicator -->
   <a
     href="#about"
-    class="mt-16 flex items-center justify-center gap-3 font-terminal text-xs tracking-widest text-muted transition-colors hover:text-cyan-core lg:mt-20"
+    class="mt-10 flex items-center justify-center gap-3 sm:mt-16 font-terminal text-xs tracking-widest text-muted transition-colors hover:text-cyan-core lg:mt-20"
   >
     SCROLL TO EXPLORE
     <ArrowDown size={16} />
@@ -139,6 +139,21 @@ import IdentityCore from './IdentityCore.astro';
 </section>
 
 <style>
+  .hero-social-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  @media (min-width: 640px) and (pointer: fine) {
+    .hero-social-link {
+      min-width: 0;
+      min-height: 0;
+    }
+  }
+
   .hero-status-grid {
     display: none;
   }

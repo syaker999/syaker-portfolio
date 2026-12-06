@@ -539,19 +539,134 @@ import { AMBIENT_TRACK } from '../scripts/grid-ambient';
     }
   }
 
+  /* Responsive positioning */
+
   @media (max-width: 768px) {
     .grid-audio {
-      left: 12px;
-      bottom: calc(12px + env(safe-area-inset-bottom));
+      left: calc(12px + env(safe-area-inset-left, 0px));
+      bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+      gap: 8px;
     }
 
     .audio-panel {
-      width: min(320px, calc(100vw - 24px));
+      width: min(
+        320px,
+        calc(
+          100vw - 24px
+          - env(safe-area-inset-left, 0px)
+          - env(safe-area-inset-right, 0px)
+        )
+      );
+    }
+  }
+
+  /* Mobile and touch accessibility */
+
+  @media (max-width: 768px),
+         (max-width: 1024px) and (pointer: coarse) {
+    .grid-audio {
+      gap: 8px;
+    }
+
+    .audio-panel:not([hidden]) {
+      display: flex;
+      flex-direction: column;
+      max-height: calc(
+        100dvh - 100px
+        - env(safe-area-inset-bottom, 0px)
+        - env(safe-area-inset-top, 0px)
+      );
+      overflow: hidden;
+    }
+
+    .audio-header {
+      flex-shrink: 0;
+      gap: 8px;
+      padding: 10px 12px;
+    }
+
+    .audio-close {
+      flex-shrink: 0;
+      width: 44px;
+      height: 44px;
+    }
+
+    .audio-body {
+      flex: 1;
+      min-height: 0;
+      gap: 10px;
+      padding: 12px;
+      overflow-y: auto;
+      overscroll-behavior-y: contain;
+      scrollbar-width: thin;
+      scrollbar-color:
+        rgba(0, 229, 255, 0.25) transparent;
+    }
+
+    .audio-body > * {
+      flex-shrink: 0;
+    }
+
+    .audio-switch {
+      min-width: 64px;
+      min-height: 44px;
+    }
+
+    .audio-option {
+      min-height: 44px;
+      padding: 4px 2px;
+      cursor: pointer;
+    }
+
+    .audio-option input {
+      flex-shrink: 0;
+      width: 20px;
+      height: 20px;
+    }
+
+    .audio-volume {
+      gap: 4px;
+    }
+
+    .audio-volume input {
+      min-height: 44px;
+      margin: 0;
+    }
+
+    .audio-test {
+      min-height: 44px;
+    }
+
+    .audio-footer {
+      flex-shrink: 0;
+      flex-wrap: wrap;
+      padding: 10px 12px;
     }
 
     .audio-launcher {
-      min-height: 40px;
+      min-height: 44px;
       padding: 8px 12px;
+    }
+  }
+
+  /* Compact landscape layout */
+
+  @media (max-height: 500px) and (max-width: 1024px) {
+    .audio-header {
+      padding: 4px 10px;
+    }
+
+    .audio-body {
+      gap: 8px;
+      padding: 10px;
+    }
+
+    .audio-footer {
+      padding: 6px 10px;
+    }
+
+    .audio-visualizer {
+      height: 24px;
     }
   }
 

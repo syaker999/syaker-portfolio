@@ -1,8 +1,9 @@
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+import os
 from urllib.parse import urlsplit
 
-HOST = "127.0.0.1"
+HOST = os.environ.get("PREVIEW_HOST", "127.0.0.1")
 PORT = 8080
 
 ROOT = Path(__file__).resolve().parent.parent

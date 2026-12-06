@@ -208,6 +208,12 @@ export function initializeGridAudioController(): void {
 
     panel!.hidden = false;
 
+    window.dispatchEvent(
+      new CustomEvent('syaker:panel-open', {
+        detail: { panel: 'audio' },
+      }),
+    );
+
     launcher!.setAttribute(
       'aria-expanded',
       'true',
@@ -253,6 +259,46 @@ export function initializeGridAudioController(): void {
       });
     }
   }
+
+  // Coordinate floating panels on smaller screens.
+  const compactPanels = window.matchMedia(
+    '(max-width: 1024px)',
+  );
+
+  window.addEventListener(
+    'syaker:panel-open',
+    (event) => {
+      const openedPanel = (
+        event as CustomEvent<{ panel: string }>
+      ).detail?.panel;
+
+      if (
+        compactPanels.matches &&
+        openedPanel === 'terminal' &&
+        !panel.hidden
+      ) {
+        // Close settings without interrupting audio.
+        closePanel(false, false);
+      }
+    },
+  );
+
+  compactPanels.addEventListener('change', () => {
+    if (!compactPanels.matches || panel.hidden) {
+      return;
+    }
+
+    const terminalWindow =
+      document.getElementById('terminal-window');
+
+    if (terminalWindow && !terminalWindow.hidden) {
+      const hadFocus = panel.contains(
+        document.activeElement,
+      );
+
+      closePanel(hadFocus, false);
+    }
+  });
 
   launcher.addEventListener('click', () => {
     if (panel.hidden) {

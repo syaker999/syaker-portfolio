@@ -114,6 +114,49 @@ import {
       ))}
     </div>
 
+    <!-- Mobile command controls -->
+
+    <div
+      class="terminal-mobile-controls"
+      role="group"
+      aria-label="Terminal command controls"
+    >
+      <button
+        type="button"
+        data-terminal-action="previous"
+        aria-label="Previous command"
+      >
+        <span aria-hidden="true">↑</span>
+        PREV
+      </button>
+
+      <button
+        type="button"
+        data-terminal-action="next"
+        aria-label="Next command"
+      >
+        <span aria-hidden="true">↓</span>
+        NEXT
+      </button>
+
+      <button
+        type="button"
+        data-terminal-action="complete"
+        aria-label="Autocomplete command"
+      >
+        <span aria-hidden="true">⇥</span>
+        TAB
+      </button>
+
+      <button
+        type="button"
+        data-terminal-action="clear"
+        aria-label="Clear terminal output"
+      >
+        CLEAR
+      </button>
+    </div>
+
     <!-- Command input -->
 
     <form
@@ -494,8 +537,8 @@ import {
     }
 
     .terminal-controls button {
-      width: 40px;
-      height: 40px;
+      width: 44px;
+      height: 44px;
     }
 
     .terminal-output {
@@ -513,6 +556,7 @@ import {
     }
 
     .terminal-form input {
+      min-height: 44px;
       font-size: 16px;
     }
 
@@ -524,6 +568,140 @@ import {
     .terminal-footer {
       padding: 9px 12px;
       font-size: 8px;
+    }
+  }
+
+  /* Mobile command controls */
+
+  .terminal-mobile-controls {
+    display: none;
+  }
+
+  @media (max-width: 1024px) and (pointer: coarse) {
+    .terminal-mobile-controls {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      flex-shrink: 0;
+      gap: 5px;
+      padding: 5px 10px;
+      background: #0d1b2a;
+      border-top: 1px solid rgba(0, 229, 255, 0.15);
+    }
+
+    .terminal-mobile-controls button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      min-width: 0;
+      min-height: 44px;
+      padding: 4px;
+      border: 1px solid rgba(0, 229, 255, 0.2);
+      border-radius: 5px;
+      background: rgba(0, 229, 255, 0.05);
+      color: var(--color-cyan-light);
+      font-family: inherit;
+      font-size: 10px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .terminal-mobile-controls button:active {
+      background: rgba(0, 229, 255, 0.15);
+    }
+
+    .terminal-form input {
+      min-height: 44px;
+      font-size: 16px;
+    }
+
+    .terminal-submit,
+    .terminal-controls button {
+      width: 44px;
+      height: 44px;
+    }
+
+    .grid-terminal[data-compact-viewport="true"]
+      .terminal-footer {
+      display: none;
+    }
+
+    .grid-terminal[data-compact-viewport="true"]
+      .terminal-header {
+      padding: 4px 10px;
+    }
+
+    .grid-terminal[data-compact-viewport="true"]
+      .terminal-form {
+      padding: 4px 10px;
+    }
+
+    .grid-terminal[data-compact-viewport="true"]
+      .terminal-mobile-controls {
+      padding: 3px 10px;
+    }
+
+    .grid-terminal[data-compact-viewport="true"]
+      .terminal-output {
+      padding: 6px 10px;
+    }
+  }
+
+  /* Mobile visual viewport */
+
+  @media (max-width: 1024px) and (pointer: coarse) {
+    .grid-terminal[data-viewport-adjusted="true"] {
+      bottom: calc(
+        12px + var(--terminal-keyboard-offset, 0px)
+      );
+    }
+
+    .grid-terminal[data-viewport-adjusted="true"]
+      .terminal-window {
+      height: min(
+        520px,
+        calc(var(--terminal-viewport-height, 100dvh) - 24px)
+      );
+    }
+  }
+
+  /* Narrow mobile screens */
+
+  @media (max-width: 430px) {
+    .terminal-header {
+      gap: 6px;
+      padding: 8px 10px;
+    }
+
+    .terminal-heading {
+      gap: 6px;
+    }
+
+    .terminal-heading-icon {
+      display: none;
+    }
+
+    .terminal-controls {
+      gap: 2px;
+    }
+
+    .terminal-form {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 44px;
+      gap: 4px 8px;
+    }
+
+    .terminal-prompt {
+      grid-column: 1 / -1;
+    }
+
+    .terminal-form input {
+      width: 100%;
+    }
+
+    .terminal-output {
+      padding: 12px;
     }
   }
 

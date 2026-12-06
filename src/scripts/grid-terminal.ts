@@ -75,6 +75,74 @@ export function initializeGridTerminal(): void {
     output!.scrollTop = output!.scrollHeight;
   }
 
+  const mobileViewport = window.matchMedia(
+    '(max-width: 1024px) and (pointer: coarse)',
+  );
+
+  let viewportFrame = 0;
+
+  function resetTerminalViewport(): void {
+    window.cancelAnimationFrame(viewportFrame);
+    viewportFrame = 0;
+
+    delete root!.dataset.viewportAdjusted;
+    delete root!.dataset.compactViewport;
+
+    root!.style.removeProperty(
+      '--terminal-keyboard-offset',
+    );
+
+    root!.style.removeProperty(
+      '--terminal-viewport-height',
+    );
+  }
+
+  function syncTerminalViewport(): void {
+    viewportFrame = 0;
+
+    const viewport = window.visualViewport;
+
+    if (
+      !isOpen ||
+      !mobileViewport.matches ||
+      !viewport ||
+      Math.abs(viewport.scale - 1) > 0.01
+    ) {
+      resetTerminalViewport();
+      return;
+    }
+
+    const keyboardOffset = Math.max(
+      0,
+      window.innerHeight -
+        viewport.height -
+        viewport.offsetTop,
+    );
+
+    root!.dataset.viewportAdjusted = 'true';
+
+    root!.dataset.compactViewport =
+      viewport.height < 420 ? 'true' : 'false';
+
+    root!.style.setProperty(
+      '--terminal-keyboard-offset',
+      `${Math.round(keyboardOffset)}px`,
+    );
+
+    root!.style.setProperty(
+      '--terminal-viewport-height',
+      `${Math.floor(viewport.height)}px`,
+    );
+  }
+
+  function queueTerminalViewport(): void {
+    if (!isOpen || viewportFrame) return;
+
+    viewportFrame = window.requestAnimationFrame(
+      syncTerminalViewport,
+    );
+  }
+
   function appendLine(
     text: string,
     tone = 'normal',
@@ -125,7 +193,15 @@ export function initializeGridTerminal(): void {
 
   isOpen = true;
 
+  window.dispatchEvent(
+    new CustomEvent('syaker:panel-open', {
+      detail: { panel: 'terminal' },
+    }),
+  );
+
   playGridSound('open');
+
+  queueTerminalViewport();
 
   input!.focus({ preventScroll: true });
 
@@ -144,6 +220,8 @@ export function initializeGridTerminal(): void {
   launcher!.setAttribute('aria-expanded', 'false');
 
   isOpen = false;
+
+  resetTerminalViewport();
 
   if (wasOpen && sound) {
     playGridSound('close');
@@ -419,6 +497,33 @@ function executeCommand(raw: string): void {
   scrollToBottom();
 }
 
+  function previousCommand(): void {
+    if (historyIndex === history.length) {
+      historyDraft = input!.value;
+    }
+
+    if (historyIndex > 0) {
+      historyIndex--;
+      input!.value = history[historyIndex];
+    }
+  }
+
+  function nextCommand(): void {
+    if (historyIndex < history.length) {
+      historyIndex++;
+
+      input!.value =
+        historyIndex === history.length
+          ? historyDraft
+          : history[historyIndex];
+    }
+  }
+
+  function clearTerminalOutput(): void {
+    output!.replaceChildren();
+    playGridSound('click');
+  }
+
   function completeCommand(): void {
     const value = input!.value.toLowerCase();
 
@@ -460,6 +565,104 @@ function executeCommand(raw: string): void {
     }
   }
 
+  // Mobile visual viewport lifecycle.
+  window.visualViewport?.addEventListener(
+    'resize',
+    queueTerminalViewport,
+  );
+
+  window.visualViewport?.addEventListener(
+    'scroll',
+    queueTerminalViewport,
+  );
+
+  window.addEventListener(
+    'resize',
+    queueTerminalViewport,
+  );
+
+  mobileViewport.addEventListener(
+    'change',
+    queueTerminalViewport,
+  );
+
+  input.addEventListener(
+    'focus',
+    queueTerminalViewport,
+  );
+
+  input.addEventListener(
+    'blur',
+    queueTerminalViewport,
+  );
+
+  // Mobile command controls.
+  const mobileControls =
+    root.querySelectorAll<HTMLButtonElement>(
+      '[data-terminal-action]',
+    );
+
+  mobileControls.forEach((button) => {
+    // Preserve input focus during pointer interaction.
+    button.addEventListener('pointerdown', (event) => {
+      if (document.activeElement === input) {
+        event.preventDefault();
+      }
+    });
+
+    button.addEventListener('click', () => {
+      if (!isOpen || getExperience() !== 'grid') {
+        return;
+      }
+
+      switch (button.dataset.terminalAction) {
+        case 'previous':
+          previousCommand();
+          break;
+
+        case 'next':
+          nextCommand();
+          break;
+
+        case 'complete':
+          completeCommand();
+          break;
+
+        case 'clear':
+          clearTerminalOutput();
+          break;
+
+        default:
+          return;
+      }
+
+      input.focus({ preventScroll: true });
+    });
+  });
+
+  // Coordinate floating panels on smaller screens.
+  const compactPanels = window.matchMedia(
+    '(max-width: 1024px)',
+  );
+
+  window.addEventListener(
+    'syaker:panel-open',
+    (event) => {
+      const panel = (
+        event as CustomEvent<{ panel: string }>
+      ).detail?.panel;
+
+      if (
+        compactPanels.matches &&
+        panel === 'audio' &&
+        isOpen
+      ) {
+        // Minimize without resetting history or output.
+        closeTerminal(false, false);
+      }
+    },
+  );
+
   // Floating launcher.
   launcher.addEventListener('click', openTerminal);
 
@@ -500,27 +703,13 @@ function executeCommand(raw: string): void {
     if (event.key === 'ArrowUp') {
       event.preventDefault();
 
-      if (historyIndex === history.length) {
-        historyDraft = input.value;
-      }
-
-      if (historyIndex > 0) {
-        historyIndex--;
-        input.value = history[historyIndex];
-      }
+      previousCommand();
     }
 
     if (event.key === 'ArrowDown') {
       event.preventDefault();
 
-      if (historyIndex < history.length) {
-        historyIndex++;
-
-        input.value =
-          historyIndex === history.length
-            ? historyDraft
-            : history[historyIndex];
-      }
+      nextCommand();
     }
 
     if (
@@ -545,9 +734,7 @@ function executeCommand(raw: string): void {
 ) {
   event.preventDefault();
 
-  output.replaceChildren();
-
-  playGridSound('click');
+  clearTerminalOutput();
 }
   });
 
