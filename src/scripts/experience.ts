@@ -112,6 +112,23 @@ function requestExperience(
 }
 
 export function initializeExperience(): void {
+  function syncGridVisibility(): void {
+    document.documentElement.dataset.gridVisibility =
+      document.hidden ? 'hidden' : 'visible';
+  }
+
+  syncGridVisibility();
+
+  document.addEventListener(
+    'visibilitychange',
+    syncGridVisibility,
+  );
+
+  window.addEventListener(
+    'pageshow',
+    syncGridVisibility,
+  );
+
   const mode = getSavedExperience();
 
   document.documentElement.dataset.experience = mode;

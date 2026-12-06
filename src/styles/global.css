@@ -102,3 +102,14 @@ body {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ========================================
+   GLOBAL ANIMATION LIFECYCLE
+   ======================================== */
+
+html[data-animations-paused],
+html[data-animations-paused] *,
+html[data-animations-paused] *::before,
+html[data-animations-paused] *::after {
+  animation-play-state: paused !important;
+}

@@ -1,6 +1,12 @@
+---
+import GridLightTrails from './GridLightTrails.astro';
+---
+
 <div class="living-grid" aria-hidden="true">
 
   <div class="energy-horizon"></div>
+
+  <GridLightTrails />
 
   <div class="energy-streams">
     {Array.from({ length: 5 }, (_, index) => (
@@ -179,6 +185,15 @@
     top: 92%;
     left: 42%;
     animation-delay: -4.5s;
+  }
+
+  /* Pause environmental movement in hidden tabs */
+
+  :global(html[data-grid-visibility="hidden"])
+    .energy-stream,
+  :global(html[data-grid-visibility="hidden"])
+    .energy-node {
+    animation-play-state: paused;
   }
 
   /* Animations */

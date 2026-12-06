@@ -1,0 +1,198 @@
+---
+const trails = [
+  {
+    path: 'M -80 160 H 130 L 210 240 H 350',
+    duration: 15,
+    delay: -3,
+  },
+  {
+    path: 'M 1520 110 H 1280 L 1190 200 H 1080',
+    duration: 19,
+    delay: -11,
+  },
+  {
+    path: 'M -80 530 H 150 L 240 440 H 360',
+    duration: 17,
+    delay: -8,
+  },
+  {
+    path: 'M 1520 470 H 1310 L 1220 380 H 1100',
+    duration: 14,
+    delay: -5,
+  },
+  {
+    path: 'M 180 980 V 800 L 270 710 H 430',
+    duration: 21,
+    delay: -14,
+  },
+  {
+    path: 'M 1260 980 V 790 L 1170 700 H 1010',
+    duration: 18,
+    delay: -9,
+  },
+];
+---
+
+<div
+  id="grid-light-trails"
+  class="grid-light-trails"
+  aria-hidden="true"
+>
+  <svg
+    class="trail-network"
+    viewBox="0 0 1440 900"
+    preserveAspectRatio="none"
+    focusable="false"
+  >
+    {trails.map((trail, index) => (
+      <g
+        class={`trail-group trail-${index + 1}`}
+        style={`--trail-duration: ${trail.duration}s; --trail-delay: ${trail.delay}s;`}
+      >
+        <path
+          class="trail-route"
+          d={trail.path}
+          pathLength="1000"
+          vector-effect="non-scaling-stroke"
+        />
+
+        <path
+          class="trail-halo"
+          d={trail.path}
+          pathLength="1000"
+          vector-effect="non-scaling-stroke"
+        />
+
+        <path
+          class="trail-pulse"
+          d={trail.path}
+          pathLength="1000"
+          vector-effect="non-scaling-stroke"
+        />
+      </g>
+    ))}
+  </svg>
+</div>
+
+<style>
+  /* ========================================
+     SYAKER — ANGULAR LIGHT TRAILS
+     ======================================== */
+
+  .grid-light-trails {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 500ms ease;
+  }
+
+  :global(html[data-experience="grid"])
+    .grid-light-trails {
+    visibility: visible;
+    opacity: 1;
+  }
+
+  .trail-network {
+    display: block;
+    width: 100%;
+    height: 100%;
+    fill: none;
+  }
+
+  /* Static circuit routes */
+
+  .trail-route {
+    stroke: rgba(0, 229, 255, 0.075);
+    stroke-width: 1;
+    stroke-linejoin: round;
+  }
+
+  /* Travelling energy pulses */
+
+  .trail-pulse,
+  .trail-halo {
+    stroke-dasharray: 125 875;
+    stroke-dashoffset: 1000;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+
+    animation-name: trail-travel;
+    animation-duration: var(--trail-duration, 16s);
+    animation-delay: var(--trail-delay, 0s);
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+    animation-play-state: paused;
+  }
+
+  .trail-pulse {
+    stroke: #67e8f9;
+    stroke-width: 1.2;
+    opacity: 0.65;
+  }
+
+  .trail-halo {
+    stroke: #00e5ff;
+    stroke-width: 4;
+    opacity: 0.12;
+  }
+
+  :global(html[data-experience="grid"])
+    .trail-pulse,
+  :global(html[data-experience="grid"])
+    .trail-halo {
+    animation-play-state: running;
+  }
+
+  /* Pause background animation when hidden */
+
+  :global(html[data-grid-visibility="hidden"])
+    .trail-pulse,
+  :global(html[data-grid-visibility="hidden"])
+    .trail-halo {
+    animation-play-state: paused;
+  }
+
+  @keyframes trail-travel {
+    0% {
+      stroke-dashoffset: 1000;
+    }
+
+    100% {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  /* Responsive treatment */
+
+  @media (max-width: 1024px) {
+    .trail-5,
+    .trail-6 {
+      display: none;
+    }
+
+    .grid-light-trails {
+      opacity: 0.65;
+    }
+
+    :global(html[data-experience="grid"])
+      .grid-light-trails {
+      opacity: 0.65;
+    }
+  }
+
+  @media (max-width: 768px),
+         (max-height: 420px),
+         (prefers-reduced-motion: reduce) {
+    .grid-light-trails {
+      display: none;
+    }
+
+    .trail-pulse,
+    .trail-halo {
+      animation: none;
+    }
+  }
+</style>
