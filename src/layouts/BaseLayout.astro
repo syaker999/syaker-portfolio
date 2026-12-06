@@ -3,6 +3,7 @@ import '../styles/global.css';
 import Background from '../components/Background.astro';
 import GridInitialization from '../components/GridInitialization.astro';
 import GridTerminal from '../components/GridTerminal.astro';
+import GridAudio from '../components/GridAudio.astro';
 import SEO from '../components/SEO.astro';
 import { siteConfig } from '../data/site';
 
@@ -81,6 +82,8 @@ const {
 
     <GridTerminal />
 
+    <GridAudio />
+
     <div class="relative z-10 min-h-screen">
       <slot />
     </div>
@@ -88,9 +91,11 @@ const {
     <script>
       import { initializeExperience } from '../scripts/experience';
       import { initializeGridTerminal } from '../scripts/grid-terminal';
+      import { initializeGridAudioController } from '../scripts/grid-audio-controller';
 
       initializeExperience();
       initializeGridTerminal();
+      initializeGridAudioController();
     </script>
   </body>
 </html>

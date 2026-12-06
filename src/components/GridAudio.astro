@@ -1,0 +1,567 @@
+
+---
+import {
+  AudioLines,
+  Volume2,
+  VolumeX,
+  X,
+} from '@lucide/astro';
+
+import { AMBIENT_TRACK } from '../scripts/grid-ambient';
+---
+
+<div id="grid-audio" class="grid-audio">
+
+  <section
+    id="grid-audio-panel"
+    class="audio-panel"
+    aria-labelledby="grid-audio-title"
+    hidden
+  >
+    <header class="audio-header">
+      <AudioLines size={22} aria-hidden="true" />
+
+      <div class="audio-heading">
+        <h2 id="grid-audio-title">
+          AUDIO PROTOCOL
+        </h2>
+        <p>IMMERSIVE SOUND SYSTEM</p>
+      </div>
+
+      <button
+        type="button"
+        class="audio-close"
+        data-audio-close
+        aria-label="Close audio settings"
+      >
+        <X size={18} aria-hidden="true" />
+      </button>
+    </header>
+
+    <div class="audio-body">
+
+      <div class="audio-row">
+        <span>Audio system</span>
+
+        <button
+          type="button"
+          class="audio-switch"
+          data-audio-enable
+          aria-label="Grid audio system"
+          aria-pressed="false"
+        >
+          OFF
+        </button>
+      </div>
+
+      <div class="audio-divider"></div>
+
+      <label class="audio-option">
+        <input
+          type="checkbox"
+          data-audio-effects
+          checked
+        />
+        <span>System sound effects</span>
+      </label>
+
+      <label class="audio-option">
+        <input
+          type="checkbox"
+          data-audio-ambient
+          disabled
+        />
+        <span>Ambient soundtrack</span>
+      </label>
+
+      <div class="audio-track">
+        <span class="audio-track-label">
+          SYAKER ORIGINAL // 001
+        </span>
+
+        <p class="audio-track-title">
+          {AMBIENT_TRACK.title}
+        </p>
+
+        <p class="audio-track-meta">
+          {AMBIENT_TRACK.bpm} BPM · {AMBIENT_TRACK.key}
+          · Procedural synthesis
+        </p>
+
+        <div class="audio-track-status">
+          <span class="audio-track-dot"></span>
+
+          <span class="audio-track-idle">
+            AMBIENT STANDBY
+          </span>
+
+          <span class="audio-track-active">
+            AMBIENT STREAM ACTIVE
+          </span>
+        </div>
+      </div>
+
+      <div class="audio-volume">
+        <div class="audio-row">
+          <label for="grid-audio-volume">
+            MASTER VOLUME
+          </label>
+
+          <output
+            for="grid-audio-volume"
+            data-audio-volume-value
+          >
+            25%
+          </output>
+        </div>
+
+        <input
+          id="grid-audio-volume"
+          type="range"
+          min="0"
+          max="100"
+          step="5"
+          value="25"
+          data-audio-volume
+        />
+      </div>
+
+      <div
+        class="audio-visualizer"
+        aria-hidden="true"
+      >
+        {Array.from({ length: 32 }, (_, index) => (
+          <span
+            style={`--bar-index: ${index}`}
+          ></span>
+        ))}
+      </div>
+
+      <button
+        type="button"
+        class="audio-test"
+        data-audio-test
+        disabled
+      >
+        TEST SYSTEM SOUND
+      </button>
+
+    </div>
+
+    <footer class="audio-footer">
+      <span>SYS // AUDIO ENGINE</span>
+
+      <span
+        data-audio-status
+        role="status"
+        aria-live="polite"
+      >
+        STANDBY
+      </span>
+    </footer>
+  </section>
+
+  <button
+    type="button"
+    class="audio-launcher"
+    data-audio-launcher
+    aria-label="Open Grid audio settings"
+    aria-controls="grid-audio-panel"
+    aria-expanded="false"
+  >
+    <span class="audio-icon-off">
+      <VolumeX size={17} aria-hidden="true" />
+    </span>
+
+    <span class="audio-icon-on">
+      <Volume2 size={17} aria-hidden="true" />
+    </span>
+
+    <span>AUDIO</span>
+    <span class="audio-indicator"></span>
+  </button>
+
+</div>
+
+<style>
+  /* ========================================
+     SYAKER — GRID AUDIO INTERFACE
+     ======================================== */
+
+  .grid-audio {
+    position: fixed;
+    left: 24px;
+    bottom: 24px;
+    z-index: 45;
+    display: none;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    color: var(--color-ice);
+  }
+
+  :global(html[data-experience="grid"]) .grid-audio {
+    display: flex;
+  }
+
+  .audio-panel[hidden] {
+    display: none;
+  }
+
+  .audio-panel {
+    width: min(320px, calc(100vw - 48px));
+    max-height: calc(100dvh - 100px);
+    overflow-y: auto;
+    border: 1px solid rgba(0, 229, 255, 0.25);
+    border-radius: 10px;
+    background: #0a1420;
+    box-shadow:
+      0 0 30px rgba(0, 229, 255, 0.06),
+      0 16px 40px rgba(0, 0, 0, 0.45);
+  }
+
+  .audio-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+    color: var(--color-cyan-core);
+    border-bottom: 1px solid rgba(0, 229, 255, 0.15);
+  }
+
+  .audio-heading {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .audio-heading h2 {
+    font-family: var(--font-terminal);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+  }
+
+  .audio-heading p {
+    margin-top: 4px;
+    font-family: var(--font-terminal);
+    font-size: 9px;
+    color: var(--color-muted);
+    letter-spacing: 0.08em;
+  }
+
+  .audio-close {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 5px;
+    color: var(--color-muted);
+    cursor: pointer;
+  }
+
+  .audio-close:hover {
+    color: var(--color-cyan-core);
+    background: rgba(0, 229, 255, 0.08);
+  }
+
+  .audio-body {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 16px;
+  }
+
+  .audio-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 13px;
+  }
+
+  .audio-switch {
+    min-width: 58px;
+    min-height: 32px;
+    padding: 5px 12px;
+    border: 1px solid rgba(0, 229, 255, 0.2);
+    border-radius: 5px;
+    font-family: var(--font-terminal);
+    font-size: 11px;
+    color: var(--color-muted);
+    cursor: pointer;
+  }
+
+  .audio-switch[aria-pressed="true"] {
+    color: var(--color-cyan-core);
+    border-color: rgba(0, 229, 255, 0.5);
+    background: rgba(0, 229, 255, 0.1);
+    box-shadow: 0 0 12px rgba(0, 229, 255, 0.1);
+  }
+
+  .audio-divider {
+    height: 1px;
+    background: rgba(0, 229, 255, 0.12);
+  }
+
+  .audio-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+    color: var(--color-muted);
+  }
+
+  .audio-option input {
+    width: 15px;
+    height: 15px;
+    accent-color: var(--color-cyan-core);
+  }
+
+  .audio-option input:disabled {
+    opacity: 0.4;
+  }
+
+  .audio-track {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    padding: 12px;
+    border: 1px solid rgba(0, 229, 255, 0.12);
+    border-radius: 6px;
+    background: rgba(0, 229, 255, 0.025);
+  }
+
+  .audio-track-label {
+    font-family: var(--font-terminal);
+    font-size: 9px;
+    letter-spacing: 0.08em;
+    color: var(--color-cyan-core);
+  }
+
+  .audio-track-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--color-ice);
+  }
+
+  .audio-track-meta {
+    font-size: 10px;
+    line-height: 1.5;
+    color: var(--color-muted);
+  }
+
+  .audio-track-status {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin-top: 3px;
+    font-family: var(--font-terminal);
+    font-size: 9px;
+    color: var(--color-muted);
+  }
+
+  .audio-track-dot {
+    width: 5px;
+    height: 5px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: currentColor;
+  }
+
+  .audio-track-active {
+    display: none;
+  }
+
+  .grid-audio[data-ambient-active="true"]
+    .audio-track-status {
+    color: var(--color-cyan-core);
+  }
+
+  .grid-audio[data-ambient-active="true"]
+    .audio-track-dot {
+    box-shadow: 0 0 8px var(--color-cyan-core);
+  }
+
+  .grid-audio[data-ambient-active="true"]
+    .audio-track-idle {
+    display: none;
+  }
+
+  .grid-audio[data-ambient-active="true"]
+    .audio-track-active {
+    display: inline;
+  }
+
+  .audio-volume {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .audio-volume label,
+  .audio-volume output {
+    font-family: var(--font-terminal);
+    font-size: 10px;
+    letter-spacing: 0.08em;
+  }
+
+  .audio-volume label {
+    color: var(--color-muted);
+  }
+
+  .audio-volume output {
+    color: var(--color-cyan-core);
+  }
+
+  .audio-volume input {
+    width: 100%;
+    accent-color: var(--color-cyan-core);
+    cursor: pointer;
+  }
+
+  .audio-visualizer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    height: 30px;
+  }
+
+  .audio-visualizer span {
+    flex: 1;
+    max-width: 5px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--color-cyan-core);
+    opacity: 0.2;
+  }
+
+  .grid-audio[data-audio-active="true"]
+    .audio-visualizer span {
+    opacity: 0.7;
+    animation: audio-pulse 1.2s ease-in-out infinite;
+    animation-delay: calc(var(--bar-index) * -70ms);
+  }
+
+  .audio-test {
+    min-height: 34px;
+    border: 1px solid rgba(0, 229, 255, 0.2);
+    border-radius: 5px;
+    color: var(--color-cyan-core);
+    font-family: var(--font-terminal);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    cursor: pointer;
+  }
+
+  .audio-test:hover:not(:disabled) {
+    background: rgba(0, 229, 255, 0.08);
+  }
+
+  .audio-test:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+  }
+
+  .audio-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 12px 16px;
+    border-top: 1px solid rgba(0, 229, 255, 0.12);
+    font-family: var(--font-terminal);
+    font-size: 9px;
+    color: var(--color-muted);
+  }
+
+  [data-audio-status] {
+    color: var(--color-cyan-core);
+  }
+
+  .audio-launcher {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 42px;
+    padding: 10px 14px;
+    border: 1px solid rgba(0, 229, 255, 0.25);
+    border-radius: 7px;
+    background: #05080f;
+    color: var(--color-cyan-core);
+    font-family: var(--font-terminal);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    cursor: pointer;
+    transition:
+      border-color 180ms ease,
+      box-shadow 180ms ease;
+  }
+
+  .audio-launcher:hover {
+    border-color: rgba(0, 229, 255, 0.6);
+    box-shadow: 0 0 18px rgba(0, 229, 255, 0.12);
+  }
+
+  .audio-icon-on {
+    display: none;
+  }
+
+  .grid-audio[data-audio-active="true"] .audio-icon-on {
+    display: inline-flex;
+  }
+
+  .grid-audio[data-audio-active="true"] .audio-icon-off {
+    display: none;
+  }
+
+  .audio-indicator {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--color-muted);
+    opacity: 0.5;
+  }
+
+  .grid-audio[data-audio-active="true"] .audio-indicator {
+    background: var(--color-cyan-core);
+    box-shadow: 0 0 8px var(--color-cyan-core);
+    opacity: 1;
+  }
+
+  @keyframes audio-pulse {
+    0%, 100% {
+      transform: scaleY(1);
+    }
+
+    50% {
+      transform: scaleY(10);
+    }
+  }
+
+  @media (max-width: 768px) {
+    .grid-audio {
+      left: 12px;
+      bottom: calc(12px + env(safe-area-inset-bottom));
+    }
+
+    .audio-panel {
+      width: min(320px, calc(100vw - 24px));
+    }
+
+    .audio-launcher {
+      min-height: 40px;
+      padding: 8px 12px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .audio-visualizer span {
+      animation: none !important;
+    }
+
+    .audio-launcher {
+      transition: none;
+    }
+  }
+</style>

@@ -1,5 +1,9 @@
 
 import { getExperience } from './experience';
+import {
+  playGridSound,
+  type GridSound,
+} from './grid-audio';
 
 import {
   TERMINAL_PROMPT,
@@ -111,38 +115,48 @@ export function initializeGridTerminal(): void {
   }
 
   function openTerminal(): void {
-    if (getExperience() !== 'grid') return;
+  if (getExperience() !== 'grid' || isOpen) return;
 
-    root!.hidden = false;
-    terminalWindow!.hidden = false;
-    launcher!.hidden = true;
+  root!.hidden = false;
+  terminalWindow!.hidden = false;
+  launcher!.hidden = true;
 
-    launcher!.setAttribute('aria-expanded', 'true');
+  launcher!.setAttribute('aria-expanded', 'true');
 
-    isOpen = true;
+  isOpen = true;
 
-    input!.focus({ preventScroll: true });
+  playGridSound('open');
 
-    scrollToBottom();
-  }
+  input!.focus({ preventScroll: true });
+
+  scrollToBottom();
+}
 
   function closeTerminal(
-    restoreFocus = true,
-  ): void {
-    terminalWindow!.hidden = true;
-    launcher!.hidden = false;
+  restoreFocus = true,
+  sound = true,
+): void {
+  const wasOpen = isOpen;
 
-    launcher!.setAttribute('aria-expanded', 'false');
+  terminalWindow!.hidden = true;
+  launcher!.hidden = false;
 
-    isOpen = false;
+  launcher!.setAttribute('aria-expanded', 'false');
 
-    if (
-      restoreFocus &&
-      getExperience() === 'grid'
-    ) {
-      launcher!.focus({ preventScroll: true });
-    }
+  isOpen = false;
+
+  if (wasOpen && sound) {
+    playGridSound('close');
   }
+
+  if (
+    restoreFocus &&
+    getExperience() === 'grid'
+  ) {
+    launcher!.focus({ preventScroll: true });
+  }
+}
+
 
   function syncExperience(): void {
     const gridMode = getExperience() === 'grid';
@@ -152,7 +166,7 @@ export function initializeGridTerminal(): void {
         document.activeElement,
       );
 
-      closeTerminal(false);
+      closeTerminal(false, false);
       root!.hidden = true;
 
       if (hadFocus) {
@@ -173,200 +187,237 @@ export function initializeGridTerminal(): void {
     root!.hidden = false;
   }
 
-  function navigateToSection(section: string): void {
-    const target = section.toLowerCase().trim();
+function navigateToSection(section: string): boolean {
+  const target = section.toLowerCase().trim();
 
-    const validSection = terminalSections.find(
-      (item) => item === target,
+  const validSection = terminalSections.find(
+    (item) => item === target,
+  );
+
+  if (!validSection) {
+    appendLine(
+      `Directory not found: ${section || '(empty)'}`,
+      'error',
     );
-
-    if (!validSection) {
-      appendLine(
-        `Directory not found: ${section || '(empty)'}`,
-        'error',
-      );
-
-      appendLine(
-        "Type 'ls' to list available sections.",
-        'muted',
-      );
-
-      return;
-    }
-
-    const element = document.getElementById(validSection);
-
-    if (!element) {
-      appendLine(
-        'Section unavailable on this page.',
-        'warning',
-      );
-
-      return;
-    }
 
     appendLine(
-      `Navigating to /${validSection} ...`,
-      'success',
+      "Type 'ls' to list available sections.",
+      'muted',
     );
 
-    closeTerminal(false);
-
-    window.location.hash = validSection;
-
-    element.scrollIntoView({
-      behavior: window.matchMedia(
-        '(prefers-reduced-motion: reduce)',
-      ).matches
-        ? 'instant'
-        : 'smooth',
-      block: 'start',
-    });
-
-    if (!element.hasAttribute('tabindex')) {
-      element.setAttribute('tabindex', '-1');
-    }
-
-    element.focus({ preventScroll: true });
+    return false;
   }
 
-  function executeCommand(raw: string): void {
-    const commandText = raw
-      .trim()
-      .slice(0, MAX_COMMAND_LENGTH);
+  const element = document.getElementById(validSection);
 
-    if (!commandText) return;
-
-    history.push(commandText);
-
-    if (history.length > MAX_HISTORY) {
-      history.shift();
-    }
-
-    historyIndex = history.length;
-    historyDraft = '';
-
+  if (!element) {
     appendLine(
-      `${TERMINAL_PROMPT} ${commandText}`,
-      'command',
+      'Section unavailable on this page.',
+      'warning',
     );
 
-    const [commandName, ...args] =
-      commandText.split(/\s+/);
-
-    const command = commandName.toLowerCase();
-
-    const argument = args.join(' ');
-    const normalizedArgument = argument.toLowerCase();
-
-    try {
-      switch (command) {
-        case 'help':
-          appendLines(getHelpOutput());
-          break;
-
-        case 'whoami':
-          appendLines(getIdentityOutput());
-          break;
-
-        case 'about':
-          appendLines(getAboutOutput());
-          break;
-
-        case 'skills':
-          appendLines(
-            getSkillsOutput(
-              normalizedArgument || undefined,
-            ),
-          );
-          break;
-
-        case 'projects':
-          appendLines(
-            getProjectsOutput(
-              normalizedArgument || undefined,
-            ),
-          );
-          break;
-
-        case 'experience':
-          appendLines(getExperienceOutput());
-          break;
-
-        case 'credentials':
-          appendLines(getCredentialsOutput());
-          break;
-
-        case 'contact':
-          appendLines(getContactOutput());
-          break;
-
-        case 'status':
-          appendLines(getStatusOutput());
-          break;
-
-        case 'ls':
-          appendLines(getSectionsOutput());
-          break;
-
-        case 'cd':
-          navigateToSection(
-            normalizedArgument.replace(/^\/+|\/+$/g, ''),
-          );
-          break;
-
-        case 'clear':
-          output!.replaceChildren();
-          break;
-
-        case 'history':
-          appendLines(
-            history.map((item, index) => ({
-              text: `${String(index + 1).padStart(3, ' ')}  ${item}`,
-            })),
-          );
-          break;
-
-        case 'date':
-          appendLine(new Date().toLocaleString());
-          break;
-
-        case 'echo':
-          appendLine(argument);
-          break;
-
-        case 'exit':
-          closeTerminal();
-          break;
-
-        case 'sudo':
-          appendLines(getRestrictedOutput());
-          break;
-
-        case 'tron':
-          appendLines(getTronOutput());
-          break;
-
-        default:
-          appendLine(
-            `Command not found: ${command}`,
-            'error',
-          );
-
-          appendLine(
-            "Type 'help' to discover available commands.",
-            'muted',
-          );
-      }
-    } catch {
-      appendLine(
-        'Unable to complete this command.',
-        'error',
-      );
-    }
-
-    scrollToBottom();
+    return false;
   }
+
+  appendLine(
+    `Navigating to /${validSection} ...`,
+    'success',
+  );
+
+  closeTerminal(false, false);
+
+  window.location.hash = validSection;
+
+  element.scrollIntoView({
+    behavior: window.matchMedia(
+      '(prefers-reduced-motion: reduce)',
+    ).matches
+      ? 'instant'
+      : 'smooth',
+    block: 'start',
+  });
+
+  if (!element.hasAttribute('tabindex')) {
+    element.setAttribute('tabindex', '-1');
+  }
+
+  element.focus({ preventScroll: true });
+
+  return true;
+}
+
+
+function executeCommand(raw: string): void {
+  const commandText = raw
+    .trim()
+    .slice(0, MAX_COMMAND_LENGTH);
+
+  if (!commandText) return;
+
+  history.push(commandText);
+
+  if (history.length > MAX_HISTORY) {
+    history.shift();
+  }
+
+  historyIndex = history.length;
+  historyDraft = '';
+
+  appendLine(
+    `${TERMINAL_PROMPT} ${commandText}`,
+    'command',
+  );
+
+  const [commandName, ...args] =
+    commandText.split(/\s+/);
+
+  const command = commandName.toLowerCase();
+
+  const argument = args.join(' ');
+  const normalizedArgument = argument.toLowerCase();
+
+  let sound: GridSound | null = 'command';
+
+  function appendCommandOutput(
+    lines: TerminalLine[],
+  ): void {
+    appendLines(lines);
+
+    if (
+      lines.some(
+        (line) =>
+          line.tone === 'error' ||
+          line.tone === 'warning',
+      )
+    ) {
+      sound = 'error';
+    }
+  }
+
+  try {
+    switch (command) {
+      case 'help':
+        appendCommandOutput(getHelpOutput());
+        break;
+
+      case 'whoami':
+        appendCommandOutput(getIdentityOutput());
+        break;
+
+      case 'about':
+        appendCommandOutput(getAboutOutput());
+        break;
+
+      case 'skills':
+        appendCommandOutput(
+          getSkillsOutput(
+            normalizedArgument || undefined,
+          ),
+        );
+        break;
+
+      case 'projects':
+        appendCommandOutput(
+          getProjectsOutput(
+            normalizedArgument || undefined,
+          ),
+        );
+        break;
+
+      case 'experience':
+        appendCommandOutput(getExperienceOutput());
+        break;
+
+      case 'credentials':
+        appendCommandOutput(getCredentialsOutput());
+        break;
+
+      case 'contact':
+        appendCommandOutput(getContactOutput());
+        break;
+
+      case 'status':
+        appendCommandOutput(getStatusOutput());
+        break;
+
+      case 'ls':
+        appendCommandOutput(getSectionsOutput());
+        break;
+
+      case 'cd':
+        sound = navigateToSection(
+          normalizedArgument.replace(/^\/+|\/+$/g, ''),
+        )
+          ? 'success'
+          : 'error';
+        break;
+
+      case 'clear':
+        output!.replaceChildren();
+        sound = 'click';
+        break;
+
+      case 'history':
+        appendLines(
+          history.map((item, index) => ({
+            text: `${String(index + 1).padStart(3, ' ')}  ${item}`,
+          })),
+        );
+        break;
+
+      case 'date':
+        appendLine(new Date().toLocaleString());
+        break;
+
+      case 'echo':
+        appendLine(argument);
+        break;
+
+      case 'exit':
+        closeTerminal();
+
+        // Closing already produces its own sound.
+        sound = null;
+        break;
+
+      case 'sudo':
+        appendLines(getRestrictedOutput());
+        sound = 'error';
+        break;
+
+      case 'tron':
+        appendLines(getTronOutput());
+        sound = 'synchronized';
+        break;
+
+      default:
+        appendLine(
+          `Command not found: ${command}`,
+          'error',
+        );
+
+        appendLine(
+          "Type 'help' to discover available commands.",
+          'muted',
+        );
+
+        sound = 'error';
+    }
+  } catch {
+    appendLine(
+      'Unable to complete this command.',
+      'error',
+    );
+
+    sound = 'error';
+  }
+
+  if (sound) {
+    playGridSound(sound);
+  }
+
+  scrollToBottom();
+}
 
   function completeCommand(): void {
     const value = input!.value.toLowerCase();
@@ -489,13 +540,15 @@ export function initializeGridTerminal(): void {
     }
 
     if (
-      event.ctrlKey &&
-      event.key.toLowerCase() === 'l'
-    ) {
-      event.preventDefault();
+  event.ctrlKey &&
+  event.key.toLowerCase() === 'l'
+) {
+  event.preventDefault();
 
-      output.replaceChildren();
-    }
+  output.replaceChildren();
+
+  playGridSound('click');
+}
   });
 
   // Global keyboard controls.

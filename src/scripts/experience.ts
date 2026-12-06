@@ -87,7 +87,10 @@ export function setExperience(mode: ExperienceMode): void {
   dispatchExperienceChange(mode, previous);
 }
 
-function requestExperience(mode: ExperienceMode): void {
+function requestExperience(
+  mode: ExperienceMode,
+  allowAudio = false,
+): void {
   const current = getExperience();
 
   // Professional Mode can cancel an active sequence.
@@ -104,8 +107,8 @@ function requestExperience(mode: ExperienceMode): void {
   }
 
   playGridInitialization(() => {
-    setExperience('grid');
-  });
+  setExperience('grid');
+}, allowAudio);
 }
 
 export function initializeExperience(): void {
@@ -120,13 +123,16 @@ export function initializeExperience(): void {
       '[data-experience-option]',
     )
     .forEach((button) => {
-      button.addEventListener('click', () => {
-        const selected = button.dataset.experienceOption;
+      button.addEventListener('click', (event) => {
+  const selected = button.dataset.experienceOption;
 
-        if (isExperienceMode(selected)) {
-          requestExperience(selected);
-        }
-      });
+  if (isExperienceMode(selected)) {
+    requestExperience(
+      selected,
+      event.isTrusted,
+    );
+  }
+});
     });
 
   window.addEventListener('storage', (event) => {

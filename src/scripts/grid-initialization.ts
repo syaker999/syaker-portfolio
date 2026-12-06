@@ -1,3 +1,13 @@
+import {
+  beginGridInitializationAudio,
+  completeGridInitializationAudio,
+  cancelGridInitializationAudio,
+  setGridAudioEnabled,
+} from './grid-audio';
+
+import {
+  getAudioPreferences,
+} from './grid-audio-preferences';
 
 const DURATION = 1400;
 const FADE_DURATION = 220;
@@ -17,6 +27,7 @@ export function isGridInitializing(): boolean {
 
 export function cancelGridInitialization(): void {
   sequenceId += 1;
+  cancelGridInitializationAudio();
 
   cancelAnimationFrame(frameId);
   window.clearTimeout(fadeTimer);
@@ -37,6 +48,7 @@ export function cancelGridInitialization(): void {
 
 export function playGridInitialization(
   onComplete: () => void,
+  allowAudio = false,
 ): void {
   if (running) return;
 
@@ -46,8 +58,23 @@ export function playGridInitialization(
     '(prefers-reduced-motion: reduce)',
   ).matches;
 
-  if (!overlay || reducedMotion || document.hidden) {
+  const audioPreferences = getAudioPreferences();
+
+  const authorizeAudio =
+    allowAudio &&
+    audioPreferences.enabled &&
+    !document.hidden;
+
+  function completeWithoutAnimation(): void {
     onComplete();
+
+    if (authorizeAudio) {
+      void setGridAudioEnabled(true);
+    }
+  }
+
+  if (!overlay || reducedMotion || document.hidden) {
+    completeWithoutAnimation();
     return;
   }
 
@@ -64,7 +91,7 @@ export function playGridInitialization(
   );
 
   if (!status || !progress || !percent) {
-    onComplete();
+    completeWithoutAnimation();
     return;
   }
 
@@ -73,6 +100,10 @@ export function playGridInitialization(
   const currentSequence = sequenceId;
 
   running = true;
+
+  if (authorizeAudio) {
+    void beginGridInitializationAudio();
+  }
 
   status.textContent = 'ESTABLISHING CONNECTION';
   percent.textContent = '00%';
@@ -123,7 +154,10 @@ export function playGridInitialization(
 
     try {
       onComplete();
+
+      completeGridInitializationAudio();
     } finally {
+      cancelGridInitializationAudio();
       overlay!.classList.remove('is-active');
 
       fadeTimer = window.setTimeout(() => {
