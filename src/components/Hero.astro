@@ -6,32 +6,34 @@ import {
   MapPin
 } from '@lucide/astro';
 import BrandIcon from './BrandIcon.astro';
+import IdentityCore from './IdentityCore.astro';
 ---
 
 <section
   id="home"
-  class="relative mx-auto flex min-h-[calc(100svh-80px)] max-w-7xl flex-col justify-center px-6 py-20 lg:px-10"
+  class="relative mx-auto flex min-h-[calc(100svh-80px)] max-w-7xl flex-col justify-center px-5 py-12 sm:px-6 sm:py-16 lg:px-10 lg:py-20"
 >
 
-  <div class="grid items-center gap-16 lg:grid-cols-[1.2fr_1fr]">
+  <div class="grid items-center gap-10 sm:gap-12 lg:grid-cols-[1.2fr_1fr] lg:gap-16">
 
     <!-- Professional introduction -->
     <div>
 
-      <div class="mb-8 flex items-center gap-3 font-terminal text-xs tracking-[0.25em] text-cyan-core">
+      <div class="mb-6 flex items-center gap-3 font-terminal sm:mb-8 text-xs tracking-[0.25em] text-cyan-core">
         <span class="relative flex h-2.5 w-2.5">
           <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-cyan-core opacity-50"></span>
           <span class="relative inline-flex h-2.5 w-2.5 rounded-full bg-cyan-core"></span>
         </span>
 
-        SYSTEM ONLINE
+        <span class="hero-status-pro">SYSTEM ONLINE</span>
+        <span class="hero-status-grid">GRID ACTIVE</span>
       </div>
 
       <p class="mb-3 font-terminal text-sm tracking-wider text-muted">
         Hello, I'm
       </p>
 
-      <h1 class="font-display text-6xl font-bold leading-none tracking-[0.06em] text-ice sm:text-7xl lg:text-8xl">
+      <h1 class="font-display text-[clamp(2.5rem,13vw,3.75rem)] font-bold leading-none tracking-[0.06em] text-ice sm:text-7xl lg:text-8xl">
         SYAKER<span class="text-cyan-core">.</span>
       </h1>
 
@@ -43,7 +45,7 @@ import BrandIcon from './BrandIcon.astro';
         ENGINEER / DEVELOPER / BUILDER
       </p>
 
-      <p class="mt-8 font-display text-2xl text-ice">
+      <p class="mt-6 font-display text-xl text-ice sm:mt-8 sm:text-2xl">
         Build. Secure. Automate.
       </p>
 
@@ -55,7 +57,7 @@ import BrandIcon from './BrandIcon.astro';
       </p>
 
       <!-- Call to action -->
-      <div class="mt-9 flex flex-wrap gap-4">
+      <div class="mt-8 flex flex-wrap gap-3 sm:mt-9 sm:gap-4">
 
         <a
           href="#projects"
@@ -75,14 +77,14 @@ import BrandIcon from './BrandIcon.astro';
       </div>
 
       <!-- Social links -->
-      <div class="mt-10 flex flex-wrap items-center gap-6 text-muted">
+      <div class="mt-8 flex flex-wrap items-center gap-3 text-muted sm:mt-10 sm:gap-6">
 
         <a
           href="https://github.com/syaker999"
           target="_blank"
           rel="noopener noreferrer"
           aria-label="GitHub"
-          class="transition-colors hover:text-cyan-core"
+          class="hero-social-link transition-colors hover:text-cyan-core"
         >
           <BrandIcon name="github" size={21} />
         </a>
@@ -92,7 +94,7 @@ import BrandIcon from './BrandIcon.astro';
           target="_blank"
           rel="noopener noreferrer"
           aria-label="LinkedIn"
-          class="transition-colors hover:text-cyan-core"
+          class="hero-social-link transition-colors hover:text-cyan-core"
         >
           <BrandIcon name="linkedin" size={21} />
         </a>
@@ -100,7 +102,7 @@ import BrandIcon from './BrandIcon.astro';
         <a
           href="mailto:hello@syaker.com"
           aria-label="Send email"
-          class="transition-colors hover:text-cyan-core"
+          class="hero-social-link transition-colors hover:text-cyan-core"
         >
           <Mail size={21} />
         </a>
@@ -119,32 +121,7 @@ import BrandIcon from './BrandIcon.astro';
     <!-- Brand visual -->
     <div class="relative flex items-center justify-center">
 
-      <div class="brand-system">
-
-        <div class="brand-glow"></div>
-        <div class="orbit orbit-outer"></div>
-        <div class="orbit orbit-middle"></div>
-        <div class="orbit orbit-inner"></div>
-
-        <div class="brand-image">
-          <img
-            src="/images/logo-hero.webp"
-            alt="Syaker brand emblem"
-            width="1254"
-            height="1254"
-            fetchpriority="high"
-          />
-        </div>
-
-        <div class="hud-label hud-top">
-          SYAKER // CORE
-        </div>
-
-        <div class="hud-label hud-bottom">
-          IDENTITY INITIALIZED
-        </div>
-
-      </div>
+      <IdentityCore />
 
     </div>
 
@@ -153,7 +130,7 @@ import BrandIcon from './BrandIcon.astro';
   <!-- Scroll indicator -->
   <a
     href="#about"
-    class="mt-16 flex items-center justify-center gap-3 font-terminal text-xs tracking-widest text-muted transition-colors hover:text-cyan-core lg:mt-20"
+    class="mt-10 flex items-center justify-center gap-3 sm:mt-16 font-terminal text-xs tracking-widest text-muted transition-colors hover:text-cyan-core lg:mt-20"
   >
     SCROLL TO EXPLORE
     <ArrowDown size={16} />
@@ -162,98 +139,30 @@ import BrandIcon from './BrandIcon.astro';
 </section>
 
 <style>
-  .brand-system {
-    position: relative;
-    width: min(100%, 440px);
-    aspect-ratio: 1;
-    display: grid;
-    place-items: center;
-    isolation: isolate;
+  .hero-social-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
   }
 
-  .brand-glow {
-    position: absolute;
-    inset: 15%;
-    border-radius: 50%;
-    background: rgba(0, 229, 255, 0.12);
-    filter: blur(65px);
-    z-index: -1;
-  }
-
-  .orbit {
-    position: absolute;
-    border-radius: 50%;
-    pointer-events: none;
-  }
-
-  .orbit-outer {
-    inset: 2%;
-    border: 1px solid rgba(0, 229, 255, 0.12);
-  }
-
-  .orbit-middle {
-    inset: 7%;
-    border: 1px dashed rgba(0, 229, 255, 0.5);
-    animation: rotate-orbit 45s linear infinite;
-  }
-
-  .orbit-inner {
-    inset: 12%;
-    border: 2px solid transparent;
-    border-top-color: rgba(0, 229, 255, 0.75);
-    border-bottom-color: rgba(0, 229, 255, 0.35);
-    animation: rotate-orbit 25s linear infinite reverse;
-  }
-
-  .brand-image {
-    position: relative;
-    width: 68%;
-    aspect-ratio: 1;
-    overflow: hidden;
-    border-radius: 50%;
-    box-shadow: 0 0 60px rgba(0, 229, 255, 0.08);
-  }
-
-  .brand-image img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-  }
-
-  .hud-label {
-    position: absolute;
-    padding: 6px 12px;
-    background: #05080f;
-    border: 1px solid rgba(0, 229, 255, 0.25);
-    font-family: var(--font-terminal);
-    font-size: 10px;
-    letter-spacing: 0.12em;
-    color: var(--color-cyan-core);
-  }
-
-  .hud-top {
-    top: 7%;
-    left: 0;
-  }
-
-  .hud-bottom {
-    bottom: 7%;
-    right: 0;
-  }
-
-  @keyframes rotate-orbit {
-    from {
-      transform: rotate(0deg);
-    }
-
-    to {
-      transform: rotate(360deg);
+  @media (min-width: 640px) and (pointer: fine) {
+    .hero-social-link {
+      min-width: 0;
+      min-height: 0;
     }
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    .orbit {
-      animation: none;
-    }
+  .hero-status-grid {
+    display: none;
+  }
+
+  :global(html[data-experience="grid"]) .hero-status-pro {
+    display: none;
+  }
+
+  :global(html[data-experience="grid"]) .hero-status-grid {
+    display: inline;
   }
 </style>

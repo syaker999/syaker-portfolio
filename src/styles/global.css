@@ -102,3 +102,28 @@ body {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ========================================
+   GLOBAL ANIMATION LIFECYCLE
+   ======================================== */
+
+html[data-animations-paused],
+html[data-animations-paused] *,
+html[data-animations-paused] *::before,
+html[data-animations-paused] *::after {
+  animation-play-state: paused !important;
+}
+
+
+/* ========================================
+   VIEWPORT ANIMATION LIFECYCLE
+   ======================================== */
+
+[data-animation-offscreen],
+[data-animation-offscreen] *,
+[data-animation-offscreen]::before,
+[data-animation-offscreen]::after,
+[data-animation-offscreen] *::before,
+[data-animation-offscreen] *::after {
+  animation-play-state: paused !important;
+}

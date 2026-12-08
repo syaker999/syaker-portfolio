@@ -1,0 +1,383 @@
+<div class="brand-system">
+
+  <div class="brand-glow" aria-hidden="true"></div>
+
+  <!-- Original orbital structure -->
+  <div class="orbit orbit-outer" aria-hidden="true"></div>
+  <div class="orbit orbit-middle" aria-hidden="true"></div>
+  <div class="orbit orbit-inner" aria-hidden="true"></div>
+
+  <!-- Grid reactor enhancements -->
+  <div class="reactor-effects" aria-hidden="true">
+
+    <div class="reactor-calibration"></div>
+    <div class="reactor-ring reactor-ring-outer"></div>
+    <div class="reactor-ring reactor-ring-inner"></div>
+
+    <div class="reactor-pulse pulse-one"></div>
+    <div class="reactor-pulse pulse-two"></div>
+
+    <div class="particle-orbit particle-orbit-one">
+      <span class="reactor-particle"></span>
+    </div>
+
+    <div class="particle-orbit particle-orbit-two">
+      <span class="reactor-particle"></span>
+    </div>
+
+    <div class="particle-orbit particle-orbit-three">
+      <span class="reactor-particle"></span>
+    </div>
+
+  </div>
+
+  <!-- Original SYAKER identity -->
+  <div class="brand-image">
+    <img
+      src="/images/logo-hero.webp"
+      alt="Syaker brand emblem"
+      width="768"
+      height="768"
+      fetchpriority="high"
+    />
+  </div>
+
+  <!-- Identity HUD -->
+  <div class="hud-label hud-top">
+    SYAKER // CORE
+  </div>
+
+  <div class="hud-label hud-bottom">
+    <span class="core-status-pro">
+      IDENTITY INITIALIZED
+    </span>
+    <span class="core-status-grid">
+      GRID SYNCHRONIZED
+    </span>
+  </div>
+
+</div>
+
+<style>
+  /* ========================================
+     SYAKER — IDENTITY CORE V2
+     ======================================== */
+
+  .brand-system {
+    position: relative;
+    width: min(100%, 440px);
+    aspect-ratio: 1;
+    display: grid;
+    place-items: center;
+    isolation: isolate;
+  }
+
+  /* Core illumination */
+
+  .brand-glow {
+    position: absolute;
+    inset: 15%;
+    border-radius: 50%;
+    background: rgba(0, 229, 255, 0.12);
+    filter: blur(65px);
+    z-index: -1;
+    transition: background 600ms ease;
+  }
+
+  :global(html[data-experience="grid"]) .brand-glow {
+    background: rgba(0, 229, 255, 0.22);
+  }
+
+  /* Original orbital rings */
+
+  .orbit {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  .orbit-outer {
+    inset: 2%;
+    border: 1px solid rgba(0, 229, 255, 0.12);
+  }
+
+  .orbit-middle {
+    inset: 7%;
+    border: 1px dashed rgba(0, 229, 255, 0.5);
+    animation: rotate-orbit 45s linear infinite;
+    animation-play-state: running;
+  }
+
+  .orbit-inner {
+    inset: 12%;
+    border: 2px solid transparent;
+    border-top-color: rgba(0, 229, 255, 0.75);
+    border-bottom-color: rgba(0, 229, 255, 0.35);
+    animation: rotate-orbit 25s linear infinite reverse;
+    animation-play-state: running;
+  }
+
+  /* Grid-exclusive reactor layer */
+
+  .reactor-effects {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 600ms ease;
+  }
+
+  :global(html[data-experience="grid"]) .reactor-effects {
+    visibility: visible;
+    opacity: 1;
+  }
+
+  /* Calibration markings */
+
+  .reactor-calibration {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+
+    background: repeating-conic-gradient(
+      from 0deg,
+      rgba(0, 229, 255, 0.65) 0deg 0.5deg,
+      transparent 0.5deg 6deg
+    );
+
+    mask-image: radial-gradient(
+      circle closest-side,
+      transparent 92%,
+      black 93% 98%,
+      transparent 99%
+    );
+  }
+
+  /* Segmented reactor rings */
+
+  .reactor-ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 2px solid transparent;
+    animation: rotate-orbit 20s linear infinite;
+    animation-play-state: paused;
+  }
+
+  .reactor-ring-outer {
+    inset: 4.5%;
+    border-top-color: rgba(0, 229, 255, 0.8);
+    border-bottom-color: rgba(0, 229, 255, 0.4);
+    animation-duration: 30s;
+  }
+
+  .reactor-ring-inner {
+    inset: 14%;
+    border-left-color: rgba(103, 232, 249, 0.7);
+    border-right-color: rgba(103, 232, 249, 0.25);
+    animation-duration: 18s;
+    animation-direction: reverse;
+  }
+
+  /* Energy pulse waves */
+
+  .reactor-pulse {
+    position: absolute;
+    inset: 15%;
+    border-radius: 50%;
+    border: 1px solid rgba(0, 229, 255, 0.5);
+    opacity: 0;
+    animation: reactor-pulse 6s ease-out infinite;
+    animation-play-state: paused;
+  }
+
+  .pulse-two {
+    animation-delay: -3s;
+  }
+
+  /* Orbital particles */
+
+  .particle-orbit {
+    position: absolute;
+    inset: 7%;
+    border-radius: 50%;
+    animation: rotate-orbit 16s linear infinite;
+    animation-play-state: paused;
+  }
+
+  .particle-orbit-two {
+    animation-duration: 23s;
+    animation-delay: -8s;
+    animation-direction: reverse;
+  }
+
+  .particle-orbit-three {
+    inset: 12%;
+    animation-duration: 19s;
+    animation-delay: -12s;
+  }
+
+  .reactor-particle {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    background: #67e8f9;
+    box-shadow:
+      0 0 6px #00e5ff,
+      0 0 14px rgba(0, 229, 255, 0.7);
+  }
+
+  :global(html[data-experience="grid"]) .reactor-ring,
+  :global(html[data-experience="grid"]) .reactor-pulse,
+  :global(html[data-experience="grid"]) .particle-orbit {
+    animation-play-state: running;
+  }
+
+  /* Original brand image */
+
+  .brand-image {
+    position: relative;
+    width: 68%;
+    aspect-ratio: 1;
+    overflow: hidden;
+    border-radius: 50%;
+    box-shadow: 0 0 60px rgba(0, 229, 255, 0.08);
+    transition: box-shadow 600ms ease;
+  }
+
+  .brand-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  :global(html[data-experience="grid"]) .brand-image {
+    box-shadow:
+      0 0 30px rgba(0, 229, 255, 0.14),
+      0 0 70px rgba(0, 229, 255, 0.12);
+  }
+
+  /* HUD labels */
+
+  .hud-label {
+    position: absolute;
+    padding: 6px 12px;
+    background: #05080f;
+    border: 1px solid rgba(0, 229, 255, 0.25);
+    font-family: var(--font-terminal);
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    color: var(--color-cyan-core);
+    z-index: 2;
+  }
+
+  .hud-top {
+    top: 7%;
+    left: 0;
+  }
+
+  .hud-bottom {
+    bottom: 7%;
+    right: 0;
+  }
+
+  .core-status-grid {
+    display: none;
+  }
+
+  :global(html[data-experience="grid"]) .core-status-pro {
+    display: none;
+  }
+
+  :global(html[data-experience="grid"]) .core-status-grid {
+    display: inline;
+  }
+
+  :global(html[data-experience="grid"]) .hud-label {
+    border-color: rgba(0, 229, 255, 0.45);
+    box-shadow: 0 0 12px rgba(0, 229, 255, 0.08);
+  }
+
+  /* Animations */
+
+  @keyframes rotate-orbit {
+    from {
+      transform: rotate(0deg);
+    }
+
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @keyframes reactor-pulse {
+    0% {
+      transform: scale(1);
+      opacity: 0;
+    }
+
+    15% {
+      opacity: 0.45;
+    }
+
+    100% {
+      transform: scale(1.4);
+      opacity: 0;
+    }
+  }
+
+  /* Mobile optimization */
+
+  @media (max-width: 1279px) {
+    .brand-system {
+      overflow: clip;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .brand-system {
+      overflow: clip;
+      overflow-clip-margin: 12px;
+    }
+
+    .hud-label {
+      padding: 5px 8px;
+      font-size: 8px;
+    }
+
+    .particle-orbit-three,
+    .pulse-two {
+      display: none;
+    }
+
+    .brand-glow {
+      filter: blur(40px);
+    }
+  }
+
+  /* Accessibility */
+
+  @media (prefers-reduced-motion: reduce) {
+    .orbit,
+    .reactor-ring,
+    .reactor-pulse,
+    .particle-orbit {
+      animation: none;
+    }
+
+    .reactor-pulse,
+    .particle-orbit {
+      display: none;
+    }
+
+    .brand-glow,
+    .brand-image,
+    .reactor-effects {
+      transition: none;
+    }
+  }
+</style>

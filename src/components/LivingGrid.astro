@@ -1,0 +1,267 @@
+---
+import GridLightTrails from './GridLightTrails.astro';
+---
+
+<div class="living-grid" aria-hidden="true">
+
+  <div class="energy-horizon"></div>
+
+  <GridLightTrails />
+
+  <div class="energy-streams">
+    {Array.from({ length: 5 }, (_, index) => (
+      <span class={`energy-stream stream-${index + 1}`}></span>
+    ))}
+  </div>
+
+  <div class="energy-nodes">
+    {Array.from({ length: 8 }, (_, index) => (
+      <span class={`energy-node node-${index + 1}`}></span>
+    ))}
+  </div>
+
+</div>
+
+<style>
+  /* ========================================
+     SYAKER — LIVING GRID
+     ======================================== */
+
+  .living-grid {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 500ms ease;
+  }
+
+  :global(html[data-experience="grid"]) .living-grid {
+    visibility: visible;
+    opacity: 1;
+  }
+
+  /* Energy horizon */
+
+  .energy-horizon {
+  position: absolute;
+  left: -10%;
+  right: -10%;
+  bottom: 5%;
+  height: 420px;
+
+  background: radial-gradient(
+    ellipse at center,
+    rgba(0, 229, 255, 0.11) 0%,
+    rgba(0, 229, 255, 0.045) 35%,
+    transparent 70%
+  );
+
+  pointer-events: none;
+}
+
+  /* Traveling energy streams */
+
+  .energy-streams {
+    position: absolute;
+    inset: 0;
+  }
+
+  .energy-stream {
+    position: absolute;
+    left: 0;
+    width: 180px;
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(0, 229, 255, 0.15),
+      rgba(103, 232, 249, 0.85)
+    );
+    box-shadow: 0 0 8px rgba(0, 229, 255, 0.35);
+    opacity: 0;
+    animation: energy-travel 12s linear infinite;
+    animation-play-state: paused;
+  }
+
+  :global(html[data-experience="grid"]) .energy-stream {
+    animation-play-state: running;
+  }
+
+  .stream-1 {
+    top: 24%;
+    animation-duration: 13s;
+    animation-delay: -3s;
+  }
+
+  .stream-2 {
+    top: 42%;
+    animation-duration: 18s;
+    animation-delay: -10s;
+  }
+
+  .stream-3 {
+    top: 65%;
+    animation-duration: 11s;
+    animation-delay: -5s;
+  }
+
+  .stream-4 {
+    top: 78%;
+    animation-duration: 16s;
+    animation-delay: -8s;
+  }
+
+  .stream-5 {
+    top: 91%;
+    animation-duration: 14s;
+    animation-delay: -12s;
+  }
+
+  /* Pulsating energy nodes */
+
+  .energy-node {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: #67e8f9;
+    box-shadow:
+      0 0 6px #00e5ff,
+      0 0 14px rgba(0, 229, 255, 0.4);
+    opacity: 0;
+    animation: node-pulse 6s ease-in-out infinite;
+    animation-play-state: paused;
+  }
+
+  :global(html[data-experience="grid"]) .energy-node {
+    animation-play-state: running;
+  }
+
+  .node-1 {
+    top: 20%;
+    left: 15%;
+    animation-delay: -1s;
+  }
+
+  .node-2 {
+    top: 35%;
+    left: 78%;
+    animation-delay: -3s;
+  }
+
+  .node-3 {
+    top: 52%;
+    left: 35%;
+    animation-delay: -5s;
+  }
+
+  .node-4 {
+    top: 65%;
+    left: 85%;
+    animation-delay: -2s;
+  }
+
+  .node-5 {
+    top: 78%;
+    left: 12%;
+    animation-delay: -4s;
+  }
+
+  .node-6 {
+    top: 85%;
+    left: 62%;
+    animation-delay: -6s;
+  }
+
+  .node-7 {
+    top: 15%;
+    left: 55%;
+    animation-delay: -2.5s;
+  }
+
+  .node-8 {
+    top: 92%;
+    left: 42%;
+    animation-delay: -4.5s;
+  }
+
+  /* Pause environmental movement in hidden tabs */
+
+  :global(html[data-grid-visibility="hidden"])
+    .energy-stream,
+  :global(html[data-grid-visibility="hidden"])
+    .energy-node {
+    animation-play-state: paused;
+  }
+
+  /* Animations */
+
+  @keyframes energy-travel {
+    0% {
+      transform: translateX(-200px);
+      opacity: 0;
+    }
+
+    10% {
+      opacity: 0.45;
+    }
+
+    80% {
+      opacity: 0.45;
+    }
+
+    100% {
+      transform: translateX(100vw);
+      opacity: 0;
+    }
+  }
+
+  @keyframes node-pulse {
+    0%, 100% {
+      transform: scale(0.8);
+      opacity: 0.15;
+    }
+
+    50% {
+      transform: scale(1.5);
+      opacity: 0.7;
+    }
+  }
+
+  /* Mobile optimization */
+
+  @media (max-width: 768px) {
+    .energy-horizon {
+      height: 240px;
+      opacity: 0.65;
+    }
+
+    .energy-stream {
+      width: 90px;
+    }
+
+    .stream-4,
+    .stream-5,
+    .node-5,
+    .node-6,
+    .node-7,
+    .node-8 {
+      display: none;
+    }
+  }
+
+  /* Accessibility */
+
+  @media (prefers-reduced-motion: reduce) {
+    .energy-streams,
+    .energy-nodes {
+      display: none;
+    }
+
+    .living-grid {
+      transition: none;
+    }
+  }
+</style>

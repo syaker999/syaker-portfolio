@@ -1,0 +1,359 @@
+---
+const sectors = [
+  'HOME',
+  'ABOUT',
+  'EXPERIENCE',
+  'SKILLS',
+  'PROJECTS',
+  'CREDENTIALS',
+  'CONTACT',
+];
+---
+
+<div
+  id="grid-hud"
+  class="grid-hud"
+  aria-hidden="true"
+>
+  <!-- Viewport framing -->
+  <div class="hud-frame">
+    <span class="hud-corner corner-tl"></span>
+    <span class="hud-corner corner-tr"></span>
+    <span class="hud-corner corner-bl"></span>
+    <span class="hud-corner corner-br"></span>
+  </div>
+
+  <!-- Current sector -->
+  <div class="hud-block hud-top-left">
+    <div class="hud-heading">
+      <span class="hud-dot"></span>
+      <span>GRID // ONLINE</span>
+    </div>
+
+    <div class="hud-secondary">
+      SECTOR&nbsp;<span data-hud-sector-number>01</span>&nbsp;/&nbsp;<span data-hud-sector-total>07</span>
+    </div>
+
+    <div class="hud-sector" data-hud-sector-name>
+      HOME
+    </div>
+  </div>
+
+  <!-- Runtime status -->
+  <div class="hud-block hud-top-right">
+    <div class="hud-heading">
+      SYAKER // GRID
+    </div>
+
+    <div class="hud-secondary">
+      AUDIO&nbsp;//&nbsp;<span data-hud-audio>STANDBY</span>
+    </div>
+
+    <div class="hud-secondary">
+      INTERFACE // ACTIVE
+    </div>
+  </div>
+
+  <!-- Sector progress -->
+  <div class="hud-progress">
+    <span class="hud-progress-label">
+      SECTOR PROGRESS
+    </span>
+
+    <div class="hud-segments">
+      {sectors.map((sector, index) => (
+        <span
+          class:list={[
+            'hud-segment',
+            { 'is-current': index === 0 },
+          ]}
+          data-hud-segment={index}
+          title={sector}
+        ></span>
+      ))}
+    </div>
+  </div>
+</div>
+
+<style>
+  /* ========================================
+     SYAKER — GLOBAL GRID HUD
+     ======================================== */
+
+  .grid-hud {
+    position: fixed;
+    inset: 0;
+    z-index: 15;
+    display: none;
+    overflow: hidden;
+    pointer-events: none;
+    user-select: none;
+    font-family: var(--font-terminal);
+    font-size: 10px;
+    line-height: 1.6;
+    letter-spacing: 0.08em;
+    color: var(--color-cyan-light);
+  }
+
+  :global(html[data-experience="grid"]) .grid-hud {
+    display: block;
+  }
+
+  /* Viewport framing */
+
+  .hud-frame {
+    position: absolute;
+    top: 96px;
+    right: 18px;
+    bottom: 88px;
+    left: 18px;
+  }
+
+  .hud-corner {
+    position: absolute;
+    width: 22px;
+    height: 22px;
+    border-color: rgba(0, 229, 255, 0.45);
+    border-style: solid;
+    border-width: 0;
+  }
+
+  .corner-tl {
+    top: 0;
+    left: 0;
+    border-top-width: 1px;
+    border-left-width: 1px;
+  }
+
+  .corner-tr {
+    top: 0;
+    right: 0;
+    border-top-width: 1px;
+    border-right-width: 1px;
+  }
+
+  .corner-bl {
+    bottom: 0;
+    left: 0;
+    border-bottom-width: 1px;
+    border-left-width: 1px;
+  }
+
+  .corner-br {
+    bottom: 0;
+    right: 0;
+    border-bottom-width: 1px;
+    border-right-width: 1px;
+  }
+
+  /* Status blocks */
+
+  .hud-block {
+    position: absolute;
+    top: 110px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 6px 9px;
+    border-radius: 3px;
+    background: rgba(5, 8, 15, 0.88);
+  }
+
+  .hud-top-left {
+    left: 30px;
+    align-items: flex-start;
+  }
+
+  .hud-top-right {
+    right: 30px;
+    align-items: flex-end;
+    text-align: right;
+  }
+
+  .hud-heading {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--color-cyan-core);
+    font-weight: 600;
+  }
+
+  .hud-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--color-cyan-core);
+    box-shadow: 0 0 8px rgba(0, 229, 255, 0.65);
+  }
+
+  .hud-secondary {
+    color: var(--color-muted);
+    font-size: 9px;
+  }
+
+  .hud-sector {
+    color: var(--color-ice);
+    font-size: 11px;
+    font-weight: 600;
+  }
+
+  /* Navigation progress */
+
+  .hud-progress {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    border-radius: 3px;
+    background: rgba(5, 8, 15, 0.88);
+  }
+
+  .hud-progress-label {
+    color: var(--color-muted);
+    font-size: 8px;
+    white-space: nowrap;
+  }
+
+  .hud-segments {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .hud-segment {
+    width: 18px;
+    height: 3px;
+    border-radius: 1px;
+    background: rgba(0, 229, 255, 0.12);
+    transition:
+      background-color 180ms ease,
+      box-shadow 180ms ease;
+  }
+
+  .hud-segment.is-passed {
+    background: rgba(0, 229, 255, 0.45);
+  }
+
+  .hud-segment.is-current {
+    background: var(--color-cyan-core);
+    box-shadow: 0 0 7px rgba(0, 229, 255, 0.6);
+  }
+
+  /* Compact desktop HUD */
+
+  @media (width < 1440px) {
+    .hud-block {
+      display: none;
+    }
+
+    .hud-frame {
+      right: 10px;
+      left: 10px;
+    }
+
+    .hud-corner {
+      width: 18px;
+      height: 18px;
+    }
+  }
+
+  /* Tablet HUD */
+
+  @media (max-width: 1024px) {
+    .hud-frame {
+      top: 92px;
+      right: 8px;
+      bottom: 88px;
+      left: 8px;
+    }
+
+    .hud-corner {
+      width: 14px;
+      height: 14px;
+      opacity: 0.75;
+    }
+
+    .hud-progress {
+      bottom: calc(
+        22px + env(safe-area-inset-bottom, 0px)
+      );
+      padding: 4px 8px;
+    }
+
+    .hud-progress-label {
+      display: none;
+    }
+
+    .hud-segment {
+      width: 12px;
+      height: 2px;
+    }
+
+    .hud-segments {
+      gap: 4px;
+    }
+
+    /* Hide decorative HUD while a floating panel is open. */
+
+    :global(html:has(#terminal-window:not([hidden])))
+      .hud-frame,
+    :global(html:has(#terminal-window:not([hidden])))
+      .hud-progress,
+    :global(html:has(#grid-audio-panel:not([hidden])))
+      .hud-frame,
+    :global(html:has(#grid-audio-panel:not([hidden])))
+      .hud-progress {
+      display: none;
+    }
+  }
+
+  /* Minimal mobile HUD */
+
+  @media (max-width: 768px) {
+    .hud-frame {
+      top: calc(
+        84px + env(safe-area-inset-top, 0px)
+      );
+      right: calc(
+        7px + env(safe-area-inset-right, 0px)
+      );
+      bottom: calc(
+        84px + env(safe-area-inset-bottom, 0px)
+      );
+      left: calc(
+        7px + env(safe-area-inset-left, 0px)
+      );
+    }
+
+    .hud-corner {
+      width: 12px;
+      height: 12px;
+      opacity: 0.55;
+    }
+
+    .hud-progress {
+      display: none;
+    }
+  }
+
+  /* Very narrow or short viewports */
+
+  @media (max-width: 360px), (max-height: 420px) {
+    .hud-progress,
+    .hud-frame,
+    .hud-block {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hud-segment {
+      transition: none;
+    }
+  }
+</style>

@@ -1,6 +1,7 @@
 ---
 import { Menu, X } from '@lucide/astro';
 import BrandIcon from './BrandIcon.astro';
+import ExperienceToggle from './ExperienceToggle.astro';
 
 const links = [
   { label: 'Home', href: '#home' },
@@ -35,8 +36,10 @@ const links = [
       </span>
     </a>
 
-    <!-- Desktop navigation -->
-    <div class="hidden items-center gap-8 lg:flex">
+    <!-- Desktop actions -->
+    <div class="hidden items-center gap-3 xl:flex">
+
+      <ExperienceToggle />
       {links.map((link) => (
         <a
           href={link.href}
@@ -48,7 +51,7 @@ const links = [
     </div>
 
     <!-- Desktop actions -->
-    <div class="hidden items-center gap-5 lg:flex">
+    <div class="hidden items-center gap-5 xl:flex">
 
       <a
         href="https://github.com/syaker999"
@@ -86,7 +89,7 @@ const links = [
       aria-label="Toggle navigation"
       aria-expanded="false"
       aria-controls="mobile-menu"
-      class="rounded-md p-2 text-cyan-core lg:hidden"
+      class="inline-flex min-h-11 min-w-11 items-center justify-center rounded-md p-2 text-cyan-core xl:hidden"
     >
       <span id="menu-open">
         <Menu size={26} />
@@ -102,14 +105,30 @@ const links = [
   <!-- Mobile navigation -->
   <div
     id="mobile-menu"
-    class="hidden border-t border-cyan-core/10 bg-void px-6 py-6 lg:hidden"
+    class="hidden max-h-[calc(100dvh-80px)] overflow-y-auto overscroll-contain border-t border-cyan-core/10 bg-void px-6 py-6 xl:hidden"
   >
 
-    <div class="flex flex-col gap-5">
+    <div class="flex flex-col gap-2">
+    <div class="flex items-center justify-between gap-3 border-b border-cyan-core/10 pb-5">
+  <div>
+    <p class="font-terminal text-[10px] tracking-widest text-cyan-core">
+      EXPERIENCE
+    </p>
+
+    <p
+      data-experience-status
+      class="mt-1 font-terminal text-[10px] text-muted"
+    >
+      SYSTEM ONLINE
+    </p>
+  </div>
+
+  <ExperienceToggle />
+</div>
       {links.map((link) => (
         <a
           href={link.href}
-          class="mobile-link text-sm text-muted hover:text-cyan-core"
+          class="mobile-link flex min-h-11 items-center rounded-md px-2 text-sm text-muted hover:bg-cyan-core/5 hover:text-cyan-core"
         >
           {link.label}
         </a>
@@ -147,6 +166,29 @@ const links = [
 
   document.querySelectorAll('.mobile-link').forEach((link) => {
     link.addEventListener('click', () => setMenu(false));
+  });
+
+  const desktopViewport = window.matchMedia(
+    '(min-width: 1280px)'
+  );
+
+  desktopViewport.addEventListener('change', (event) => {
+    if (event.matches) {
+      const hadFocus =
+        menu?.contains(document.activeElement) ||
+        document.activeElement === toggle;
+
+      setMenu(false);
+
+      if (hadFocus) {
+        const desktopControl =
+          document.querySelector<HTMLButtonElement>(
+            'nav [data-experience-option][aria-pressed="true"]'
+          );
+
+        desktopControl?.focus({ preventScroll: true });
+      }
+    }
   });
 
   document.addEventListener('keydown', (event) => {

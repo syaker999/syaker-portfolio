@@ -1,6 +1,10 @@
 ---
 import '../styles/global.css';
 import Background from '../components/Background.astro';
+import GridInitialization from '../components/GridInitialization.astro';
+import GridTerminal from '../components/GridTerminal.astro';
+import GridAudio from '../components/GridAudio.astro';
+import GridHUD from '../components/GridHUD.astro';
 import SEO from '../components/SEO.astro';
 import { siteConfig } from '../data/site';
 
@@ -18,10 +22,26 @@ const {
 ---
 
 <!doctype html>
-<html lang={siteConfig.language}>
+<html
+  lang={siteConfig.language}
+  data-experience="professional"
+>
   <head>
     <meta charset="UTF-8" />
+<!-- Initialize saved experience before first paint -->
+<script is:inline>
+  (() => {
+    try {
+      const saved = localStorage.getItem('syaker-experience');
 
+      document.documentElement.dataset.experience =
+        saved === 'grid' ? 'grid' : 'professional';
+    } catch {
+      document.documentElement.dataset.experience =
+        'professional';
+    }
+  })();
+</script>
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0"
@@ -59,9 +79,30 @@ const {
 
     <Background />
 
+    <GridInitialization />
+
+    <GridTerminal />
+
+    <GridAudio />
+
+    {!noindex && <GridHUD />}
+
     <div class="relative z-10 min-h-screen">
       <slot />
     </div>
 
+    <script>
+      import { initializeExperience } from '../scripts/experience';
+      import { initializeAnimationLifecycle } from '../scripts/animation-lifecycle';
+      import { initializeGridTerminal } from '../scripts/grid-terminal';
+      import { initializeGridAudioController } from '../scripts/grid-audio-controller';
+      import { initializeGridHUD } from '../scripts/grid-hud';
+
+      initializeAnimationLifecycle();
+      initializeExperience();
+      initializeGridTerminal();
+      initializeGridAudioController();
+      initializeGridHUD();
+    </script>
   </body>
 </html>
