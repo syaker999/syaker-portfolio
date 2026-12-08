@@ -47,13 +47,37 @@ The visual identity combines dark surfaces, cyan accents, orbital animations, te
 
 ## Features
 
-- Custom TRON-inspired design system
-- Responsive desktop and mobile interfaces
+### Dual Experience System
+
+- Professional PRO experience for recruiters and professional visitors
+- Immersive GRID experience with a TRON-inspired interface
+- Persistent experience mode preference
+- Responsive experience switching
+
+### Professional Portfolio
+
 - Professional biography and experience timeline
 - Interactive technical skills filtering
 - Selected technical projects showcase
 - Professional certifications and education
 - Contact interface and social links
+
+### GRID Experience
+
+- Cinematic GRID initialization sequence
+- Interactive terminal with custom portfolio command engine
+- Dynamic heads-up display (HUD)
+- Procedural ambient audio and soundtrack
+- Audio controls and persistent preferences
+- Angular light trails and ambient visual effects
+- Animated identity core and reactor effects
+- Animation lifecycle and visibility optimizations
+- Reduced-motion accessibility support
+
+### Engineering and Security
+
+- Custom TRON-inspired design system
+- Responsive desktop and mobile interfaces
 - Optimized WebP brand assets
 - Self-hosted variable fonts
 - Search engine optimization
@@ -86,7 +110,7 @@ The visual identity combines dark surfaces, cyan accents, orbital animations, te
 
 ## Architecture
 
-The project uses static site generation to minimize runtime complexity and avoid unnecessary server-side dependencies.
+The project uses Astro static site generation to minimize runtime complexity and avoid unnecessary server-side dependencies. The production site combines statically generated content with client-side systems that power the interactive PRO and GRID experiences.
 
 ```mermaid
 flowchart TD
@@ -99,11 +123,20 @@ flowchart TD
     G --> H[Local Secure Preview]
     G --> I[Cloudflare Pages]
     I --> J[syaker.com]
+    J --> K[PRO Experience]
+    J --> M[GRID Experience]
+    K --> L[Client-side Experience Systems]
+    M[GRID Experience] --> L
+    L --> N[Experience Mode Switching]
+    L --> O[Interactive Terminal]
+    L --> P[Audio and Ambient Effects]
+    L --> Q[HUD and Animation Lifecycle]
 ```
 
-Only lightweight client-side JavaScript is used for interactive functionality such as mobile navigation and technology filtering.
+Client-side TypeScript manages experience switching, terminal interactions, audio playback, visual effects, and animation lifecycle. The static build remains the foundation for content delivery and production deployment.
 
 ## Project Structure
+The repository is organized into Astro components, structured TypeScript data, client-side experience systems, and supporting production scripts.
 
 ```text
 syaker-portfolio/
@@ -125,24 +158,70 @@ syaker-portfolio/
 │   └── preview-secure.py
 ├── src/
 │   ├── components/
+│   │   ├── About.astro
+│   │   ├── Background.astro
+│   │   ├── BrandIcon.astro
+│   │   ├── Contact.astro
+│   │   ├── Credentials.astro
+│   │   ├── Experience.astro
+│   │   ├── ExperienceToggle.astro
+│   │   ├── Footer.astro
+│   │   ├── GridAudio.astro
+│   │   ├── GridHUD.astro
+│   │   ├── GridInitialization.astro
+│   │   ├── GridLightTrails.astro
+│   │   ├── GridTerminal.astro
+│   │   ├── Hero.astro
+│   │   ├── IdentityCore.astro
+│   │   ├── LivingGrid.astro
+│   │   ├── Navbar.astro
+│   │   ├── Projects.astro
+│   │   ├── SEO.astro
+│   │   └── Skills.astro
 │   ├── data/
 │   │   ├── credentials.ts
 │   │   ├── experience.ts
 │   │   ├── projects.ts
 │   │   ├── site.ts
-│   │   └── skills.ts
+│   │   ├── skills.ts
+│   │   └── terminal.ts
 │   ├── layouts/
 │   │   └── BaseLayout.astro
 │   ├── pages/
-│   │   ├── index.astro
-│   │   └── 404.astro
+│   │   ├── 404.astro
+│   │   └── index.astro
+│   ├── scripts/
+│   │   ├── animation-lifecycle.ts
+│   │   ├── experience.ts
+│   │   ├── grid-ambient.ts
+│   │   ├── grid-audio-controller.ts
+│   │   ├── grid-audio-preferences.ts
+│   │   ├── grid-audio.ts
+│   │   ├── grid-hud.ts
+│   │   ├── grid-initialization.ts
+│   │   └── grid-terminal.ts
 │   └── styles/
 │       └── global.css
 ├── astro.config.mjs
 ├── package.json
 ├── package-lock.json
-└── tsconfig.json
+├── tsconfig.json
+├── AGENTS.md
+├── LICENSE
+└── README.md
 ```
+
+### Directory responsibilities
+
+- `src/components/`: Astro components for the professional portfolio and immersive GRID interface.
+- `src/data/`: Typed content and configuration, including credentials, experience, projects, skills, and terminal commands.
+- `src/scripts/`: Client-side TypeScript for experience switching, terminal behavior, audio, HUD, ambient effects, initialization, and animation lifecycle.
+- `src/layouts/`: Shared page layout and document structure.
+- `src/pages/`: Static page routes, including the homepage and custom 404 page.
+- `src/styles/`: Global styles and design system.
+- `public/`: Static assets served directly by the site.
+- `scripts/`: Build-supporting utilities for social images, security headers, and secure local preview.
+- `assets/`: Source brand assets.
 
 ## Security Engineering
 
@@ -372,6 +451,9 @@ Review dependency audit findings, production headers, deployment status, analyti
 
 - [x] Custom visual identity and design system
 - [x] Responsive portfolio implementation
+- [x] Dual PRO and GRID experience system
+- [x] Interactive GRID terminal, HUD, audio, and ambient effects
+- [x] GRID animation lifecycle and accessibility optimizations
 - [x] Professional experience and skills showcase
 - [x] Selected projects and credentials
 - [x] Asset and font optimization
