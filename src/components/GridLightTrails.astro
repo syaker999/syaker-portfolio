@@ -56,19 +56,21 @@ const trails = [
           vector-effect="non-scaling-stroke"
         />
 
-        <path
-          class="trail-halo"
-          d={trail.path}
-          pathLength="1000"
-          vector-effect="non-scaling-stroke"
-        />
+        <g class="trail-motion">
+          <path
+            class="trail-halo"
+            d={trail.path}
+            pathLength="1000"
+            vector-effect="non-scaling-stroke"
+          />
 
-        <path
-          class="trail-pulse"
-          d={trail.path}
-          pathLength="1000"
-          vector-effect="non-scaling-stroke"
-        />
+          <path
+            class="trail-pulse"
+            d={trail.path}
+            pathLength="1000"
+            vector-effect="non-scaling-stroke"
+          />
+        </g>
       </g>
     ))}
   </svg>
@@ -115,9 +117,13 @@ const trails = [
   .trail-pulse,
   .trail-halo {
     stroke-dasharray: 125 875;
-    stroke-dashoffset: 1000;
+    stroke-dashoffset: inherit;
     stroke-linecap: round;
     stroke-linejoin: round;
+  }
+
+  .trail-motion {
+    stroke-dashoffset: 1000;
 
     animation-name: trail-travel;
     animation-duration: var(--trail-duration, 16s);
@@ -140,18 +146,14 @@ const trails = [
   }
 
   :global(html[data-experience="grid"])
-    .trail-pulse,
-  :global(html[data-experience="grid"])
-    .trail-halo {
+    .trail-motion {
     animation-play-state: running;
   }
 
   /* Pause background animation when hidden */
 
   :global(html[data-grid-visibility="hidden"])
-    .trail-pulse,
-  :global(html[data-grid-visibility="hidden"])
-    .trail-halo {
+    .trail-motion {
     animation-play-state: paused;
   }
 
@@ -168,6 +170,11 @@ const trails = [
   /* Responsive treatment */
 
   @media (max-width: 1024px) {
+    .trail-5 .trail-motion,
+    .trail-6 .trail-motion {
+      animation: none;
+    }
+
     .trail-5,
     .trail-6 {
       display: none;
@@ -190,8 +197,7 @@ const trails = [
       display: none;
     }
 
-    .trail-pulse,
-    .trail-halo {
+    .trail-motion {
       animation: none;
     }
   }

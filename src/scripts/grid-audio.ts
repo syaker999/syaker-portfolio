@@ -108,9 +108,9 @@ export async function unlockGridAudio(): Promise<boolean> {
 
     const context = audioContext;
 
-    if (context.state !== 'running') {
-      await context.resume();
-    }
+    // Request resume even if a previous suspension
+    // has not yet completed.
+    await context.resume();
 
     if (
       audioContext !== context ||
@@ -142,6 +142,24 @@ function notifyAudioStateChange(): void {
   window.dispatchEvent(
     new Event('syaker:audio-state-change'),
   );
+}
+
+/* Idle AudioContext suspension */
+
+function suspendIdleAudioContext(): void {
+  const context = audioContext;
+
+  if (!context || context.state === 'closed') {
+    return;
+  }
+
+  // Keep the existing context available for reuse.
+  // Do not delay trusted activation with a pending
+  // suspension promise.
+  void context.suspend().catch(() => {
+    // Audio is already muted and voices stopped.
+    // Suspension may be unavailable in some browsers.
+  });
 }
 
 /* Master output */
@@ -230,6 +248,8 @@ export async function setGridAudioEnabled(
     stopGridSounds();
     stopGridAmbient(true);
 
+    suspendIdleAudioContext();
+
     notifyAudioStateChange();
 
     return false;
@@ -300,7 +320,10 @@ function playTone(
   type: OscillatorType = 'sine',
   delay = 0,
 ): void {
-  if (!canPlay() || !effectsEnabled) return;
+  if (!canPlay() || !effectsEnabled || volume === 0) {
+    return;
+  }
+
   if (!audioContext || !masterGain) return;
   if (activeOscillators.size >= 24) return;
 
@@ -507,14 +530,67 @@ export function initializeGridAudio(): void {
     'visibilitychange',
     () => {
       if (document.hidden) {
-  cancelGridInitializationAudio();
+        cancelGridInitializationAudio();
 
-  activationRequest++;
-  stopGridSounds();
-}
+        activationRequest++;
+        stopGridSounds();
 
-      syncMasterGain();
-      syncAmbientPlayback();
+        syncMasterGain();
+        stopGridAmbient(true);
+
+        suspendIdleAudioContext();
+
+        notifyAudioStateChange();
+        return;
+      }
+
+      // Restore only previously authorized GRID audio.
+      // Never create a context or activate saved
+      // preferences automatically.
+      const context = audioContext;
+
+      if (
+        !enabled ||
+        !isGridMode() ||
+        !context ||
+        context.state === 'closed'
+      ) {
+        syncMasterGain();
+        syncAmbientPlayback();
+        notifyAudioStateChange();
+        return;
+      }
+
+      const request = activationRequest;
+
+      // Request resume even when suspension is pending.
+      void context.resume()
+        .then(() => {
+          if (
+            request !== activationRequest ||
+            audioContext !== context ||
+            !enabled ||
+            !isGridMode() ||
+            document.hidden
+          ) {
+            return;
+          }
+
+          syncMasterGain();
+          syncAmbientPlayback();
+
+          notifyAudioStateChange();
+        })
+        .catch(() => {
+          // Keep authorization intact so the user
+          // can retry through the existing controls.
+          if (
+            request === activationRequest &&
+            audioContext === context
+          ) {
+            notifyAudioStateChange();
+          }
+        });
     },
   );
 
