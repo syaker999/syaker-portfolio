@@ -20,11 +20,12 @@ export const projects: Project[] = [
     category: 'Independent Project',
     status: 'Functional Prototype',
     description:
-      'A serverless tracking system designed to connect advertising campaigns with Telegram membership attribution.',
+      'A serverless attribution prototype connecting Meta advertising traffic with Telegram membership activity through tracked invitation links and bot webhook updates.',
     highlights: [
       'Campaign-level landing page and Telegram click tracking.',
-      'Unique invitation links for membership attribution.',
-      'Centralized tracking dashboard backed by a serverless database.',
+      'Unique Telegram invitation links for attribution.',
+      'Telegram Bot API membership updates processed through webhooks.',
+      'Centralized dashboard backed by Cloudflare D1.',
       'Protected administrative access using Cloudflare Access.',
     ],
     technologies: [
@@ -45,12 +46,12 @@ export const projects: Project[] = [
     category: 'Final Year Project',
     status: 'Academic Prototype',
     description:
-      'A controlled cybersecurity simulation platform integrating attack simulation, intrusion detection and security event analysis.',
+      'A controlled cybersecurity simulation environment integrating attack simulation, network intrusion detection and security event analysis.',
     highlights: [
-      'Python-based graphical user interface.',
+      'Python-based graphical interface for managing simulations.',
       'Controlled attack simulation using Metasploit.',
-      'Network intrusion detection using Snort.',
-      'Security event analysis and visualization using Splunk.',
+      'Network intrusion detection using Snort IDS.',
+      'Security event monitoring and analysis using Splunk.',
     ],
     technologies: [
       'Python',
@@ -69,12 +70,12 @@ export const projects: Project[] = [
     category: 'Professional Engineering',
     status: 'Professional Experience',
     description:
-      'Automated threat intelligence data processing and reporting workflows developed to support security monitoring operations.',
+      'Python-powered threat intelligence automation workflows designed to extract, process and organize security data for monitoring and reporting.',
     highlights: [
-      'Automated data extraction through REST APIs.',
-      'Data cleaning, filtering and transformation.',
-      'Security intelligence indexing and analysis.',
-      'Scheduled reporting using Python and cron jobs.',
+      'Automated threat intelligence extraction through REST APIs.',
+      'Python-based data cleaning, filtering and transformation.',
+      'Structured security intelligence for analysis and reporting.',
+      'Scheduled ETL and reporting workflows using cron jobs.',
     ],
     technologies: [
       'Python',
@@ -94,12 +95,12 @@ export const projects: Project[] = [
     category: 'Personal Exploration',
     status: 'Ongoing',
     description:
-      'A personal experimentation environment for exploring Linux systems, networking, infrastructure and self-hosted technologies.',
+      'A personal hands-on experimentation environment for exploring Linux administration, networking, infrastructure and self-hosted technologies.',
     highlights: [
-      'Linux system administration and experimentation.',
+      'Linux system administration and configuration.',
       'Repurposing existing computing hardware.',
-      'Network and infrastructure exploration.',
-      'Continuous hands-on technical learning.',
+      'Practical networking and infrastructure experimentation.',
+      'Exploration of virtualization and self-hosted technologies.',
     ],
     technologies: [
       'Linux',
@@ -117,12 +118,13 @@ export const projects: Project[] = [
     category: 'Personal Development',
     status: 'Live',
     description:
-      'A TRON-inspired professional portfolio combining personal branding, modern web development and modular architecture.',
+      'A custom-built professional portfolio combining a TRON-inspired visual identity, dual browsing experiences and security-conscious web engineering.',
     highlights: [
-      'Component-based static website architecture.',
-      'Custom visual identity and animated interface.',
-      'Interactive technical capability filtering.',
-      'Responsive design and version-controlled development.',
+      'Modular static website architecture built with Astro.',
+      'Dual Professional PRO and immersive GRID experiences.',
+      'Interactive interfaces, terminal features and custom animations.',
+      'Content Security Policy and automated security headers.',
+      'Cloudflare Pages deployment with performance-conscious design.',
     ],
     technologies: [
       'Astro',
