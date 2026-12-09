@@ -9,6 +9,7 @@ export interface Project {
   highlights: string[];
   technologies: string[];
   featured: boolean;
+  label: string;
 }
 
 export const projects: Project[] = [
@@ -35,6 +36,7 @@ export const projects: Project[] = [
       'Carrd',
     ],
     featured: true,
+    label: 'PROTOTYPE',
   },
   {
     id: '02',
@@ -58,6 +60,7 @@ export const projects: Project[] = [
       'Linux',
     ],
     featured: false,
+    label: 'ACADEMIC PROJECT',
   },
   {
     id: '03',
@@ -82,6 +85,7 @@ export const projects: Project[] = [
       'ETL',
     ],
     featured: false,
+    label: 'PROFESSIONAL EXPERIENCE',
   },
   {
     id: '04',
@@ -104,13 +108,14 @@ export const projects: Project[] = [
       'Virtualization',
     ],
     featured: false,
+    label: 'ONGOING',
   },
   {
     id: '05',
     slug: 'syaker-portfolio',
     title: 'SYAKER Portfolio',
     category: 'Personal Development',
-    status: 'In Development',
+    status: 'Live',
     description:
       'A TRON-inspired professional portfolio combining personal branding, modern web development and modular architecture.',
     highlights: [
@@ -127,5 +132,6 @@ export const projects: Project[] = [
       'Git',
     ],
     featured: false,
+    label: 'LIVE',
   },
 ];
