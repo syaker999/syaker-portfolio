@@ -44,9 +44,9 @@ const pillars = [
     <div class="space-y-6 text-base leading-relaxed text-muted">
 
       <p class="font-display text-2xl leading-relaxed text-ice">
-        I'm Abdul Syakir Imran, a cybersecurity engineer
-        based in Malaysia with a passion for building,
-        securing and automating technology.
+        I'm a cybersecurity engineer based in Malaysia
+        with a passion for building, securing and
+        automating technology.
       </p>
 
       <p>
@@ -98,26 +98,43 @@ const pillars = [
         <p class="text-cyan-core">$ whoami</p>
 
         <div class="space-y-2 text-muted">
-          <p>
-            <span class="text-ice">Name:</span>
-            Abdul Syakir Imran
+          <div class="grid grid-cols-[7.5rem_1fr] gap-x-2 gap-y-2">
+            <span class="text-ice">Full Name:</span>
+            <span id="identity-name" aria-live="polite">
+              A••••• S••••• I•••••
+            </span>
+
+            <span class="text-ice">Handle:</span>
+            <span>Syaker</span>
+
+            <span class="text-ice">Occupation:</span>
+            <span>Cybersecurity Engineer</span>
+
+            <span class="text-ice">Base:</span>
+            <span>Malaysia</span>
+
+            <span class="text-ice">Qualification:</span>
+            <span>BSc (Hons.) Computer Networks</span>
+          </div>
+        </div>
+
+        <div class="space-y-3 border-y border-cyan-core/10 py-4">
+          <p class="text-cyan-core">$ decrypt --identity</p>
+
+          <p class="text-muted">
+            IDENTITY STATUS:
+            <span data-identity-status class="text-cyan-core">ENCRYPTED</span>
           </p>
-          <p>
-            <span class="text-ice">Alias:</span>
-            Syaker
-          </p>
-          <p>
-            <span class="text-ice">Role:</span>
-            Cybersecurity Engineer
-          </p>
-          <p>
-            <span class="text-ice">Location:</span>
-            Malaysia
-          </p>
-          <p>
-            <span class="text-ice">Education:</span>
-            BSc (Hons.) Computer Networks
-          </p>
+
+          <button
+            type="button"
+            data-identity-toggle
+            aria-controls="identity-name"
+            aria-expanded="false"
+            class="rounded-md border border-cyan-core/40 px-4 py-2 font-terminal text-xs tracking-wider text-cyan-core transition-colors hover:bg-cyan-core hover:text-void focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-core"
+          >
+            DECRYPT IDENTITY
+          </button>
         </div>
 
         <p class="text-cyan-core">$ cat interests.txt</p>
@@ -168,3 +185,63 @@ const pillars = [
 
   </div>
 </section>
+
+<script>
+  const identityOutput =
+    document.querySelector<HTMLElement>('#identity-name');
+
+  const identityToggle =
+    document.querySelector<HTMLButtonElement>(
+      '[data-identity-toggle]'
+    );
+
+  const identityStatus =
+    document.querySelector<HTMLElement>(
+      '[data-identity-status]'
+    );
+
+  if (identityOutput && identityToggle && identityStatus) {
+    const fullName = 'Abdul Syakir Imran';
+    const maskedName = 'A••••• S••••• I•••••';
+
+    let revealed = false;
+
+    identityToggle.addEventListener('click', () => {
+      revealed = !revealed;
+
+      identityOutput.textContent = revealed ? fullName : maskedName;
+      identityOutput.classList.toggle('identity-revealed', revealed);
+
+      identityToggle.textContent = revealed
+        ? 'RE-ENCRYPT IDENTITY'
+        : 'DECRYPT IDENTITY';
+
+      identityToggle.setAttribute('aria-expanded', String(revealed));
+      identityStatus.textContent = revealed ? 'DECRYPTED' : 'ENCRYPTED';
+    });
+  }
+</script>
+
+<style>
+  #identity-name.identity-revealed {
+    animation: identity-decrypt 700ms steps(20, end) both;
+  }
+
+  @keyframes identity-decrypt {
+    from {
+      clip-path: inset(0 100% 0 0);
+      filter: brightness(2);
+    }
+
+    to {
+      clip-path: inset(0 0 0 0);
+      filter: brightness(1);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #identity-name.identity-revealed {
+      animation: none;
+    }
+  }
+</style>
